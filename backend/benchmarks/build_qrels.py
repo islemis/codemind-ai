@@ -46,7 +46,7 @@ def is_relevant(evidence, payload):
 client = QdrantClient(url="http://localhost:6333")
 
 # 2. Charger les questions
-with open(FOLDER / "question_v2.jsonl", encoding="utf-8") as f:
+with open(FOLDER / "CodeMind_100_questions_benchmark.jsonl", encoding="utf-8") as f:
     questions = [json.loads(line) for line in f if line.strip()]
 
 # 3. Récupérer tous les chunks Qdrant
@@ -99,7 +99,7 @@ for q in questions:
     )
 
 # 5. Sauvegarder
-with open(FOLDER / "qrels.json", "w", encoding="utf-8") as f:
+with open(FOLDER / "qrels_100.json", "w", encoding="utf-8") as f:
     json.dump(qrels, f, indent=2)
 
 print("\nQrels saved successfully!")

@@ -221,10 +221,20 @@ def chat_with_code(project_path: str, question: str, top_k: int = 7):
                 "end_line": item.get("end_line"),
                 "score": item.get("score")
             })
+    content = result["messages"][-1].content
 
+    if isinstance(content, list):
+        answer = "\n".join(
+            block["text"]
+            for block in content
+            if isinstance(block, dict)
+            and block.get("type") == "text"
+        )
+    else:
+        answer = content
     # 7. Retourner la réponse finale
     return {
-        "answer": result["messages"][-1].content,
+        "answer": answer,
         "sources": sources,
         "tools_used": tools_used
     }

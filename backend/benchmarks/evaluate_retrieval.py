@@ -1,4 +1,3 @@
-
 import argparse
 import json
 import math
@@ -21,6 +20,9 @@ COLLECTION = "codemind_code_jina"
 K = 7
 CANDIDATE_K = 20
 
+# Fusion : poids du classement Jina vs Reranker
+RRF_K = 60
+
 JINA_MODEL = "jinaai/jina-embeddings-v2-base-code"
 RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 
@@ -35,25 +37,34 @@ PROJECT_PATH = (
 parser = argparse.ArgumentParser()
 parser.add_argument(
     "--mode",
-    choices=["jina", "jina_rerank"],
+    choices=["jina", "jina_rerank", "jina_rerank_fusion"],
     required=True
 )
+parser.add_argument(
+    "--alpha",
+    type=float,
+    default=0.7,
+    help="Poids du classement Jina (0.7 = 70 %% Jina, 30 %% Reranker)"
+)
 
-MODE = parser.parse_args().mode
+args = parser.parse_args()
+MODE = args.mode
+ALPHA = args.alpha
+USE_RERANK = MODE in ("jina_rerank", "jina_rerank_fusion")
 
 
 # ======================================
 # CHARGER QUESTIONS ET QRELS
 # ======================================
 
-with open(FOLDER / "question_v2.jsonl", encoding="utf-8") as f:
+with open(FOLDER / "CodeMind_100_questions_benchmark.jsonl", encoding="utf-8") as f:
     questions = [
         json.loads(line)
         for line in f
         if line.strip()
     ]
 
-with open(FOLDER / "qrels.json", encoding="utf-8") as f:
+with open(FOLDER / "qrels_100.json", encoding="utf-8") as f:
     qrels = json.load(f)
 
 
@@ -93,7 +104,7 @@ jina_model = SentenceTransformer(
 
 reranker = None
 
-if MODE == "jina_rerank":
+if USE_RERANK:
     print("Loading Cross-Encoder reranker...")
     reranker = CrossEncoder(RERANK_MODEL)
 
@@ -124,19 +135,19 @@ def retrieve(question):
     )[0].tolist()
 
     # 2. Recuperation des candidats
-    limit = CANDIDATE_K if MODE == "jina_rerank" else K
+    limit = CANDIDATE_K if USE_RERANK else K
 
     hits = client.query_points(
         collection_name=COLLECTION,
         query=vector,
         query_filter=project_filter,
         limit=limit,
-        with_payload=(MODE == "jina_rerank")
+        with_payload=USE_RERANK
     ).points
 
-    # Jina seul : Top 5 directement
+    # Jina seul : Top K directement
     if MODE == "jina":
-        return hits
+        return hits, hits
 
     # 3. Preparer les paires question / code
     pairs = []
@@ -160,7 +171,7 @@ def retrieve(question):
         pairs.append([question, document])
 
     if not pairs:
-        return []
+        return [], hits
 
     # 4. Scores du Cross-Encoder
     scores = reranker.predict(
@@ -169,18 +180,48 @@ def retrieve(question):
         show_progress_bar=False
     )
 
-    # 5. Trier les 20 candidats selon leurs scores
-    ranked = sorted(
-        zip(hits, scores),
-        key=lambda item: float(item[1]),
+    # 5a. Reranker seul : trier les 20 candidats selon le Cross-Encoder
+    if MODE == "jina_rerank":
+        ranked = sorted(
+            zip(hits, scores),
+            key=lambda item: float(item[1]),
+            reverse=True
+        )
+        return [hit for hit, score in ranked[:K]], hits
+
+    # 5b. Fusion ponderee des CLASSEMENTS (Weighted RRF)
+    #   score = ALPHA       / (RRF_K + rang_jina)
+    #         + (1 - ALPHA) / (RRF_K + rang_reranker)
+    # On fusionne les rangs et pas les scores bruts,
+    # car cosine Jina et logits du Cross-Encoder n'ont pas la meme echelle.
+
+    # Rang Jina = ordre renvoye par Qdrant (1, 2, 3, ...)
+    jina_rank = {
+        str(hit.id): rank
+        for rank, hit in enumerate(hits, start=1)
+    }
+
+    # Rang Reranker = ordre selon le score du Cross-Encoder
+    order = sorted(
+        range(len(hits)),
+        key=lambda i: float(scores[i]),
         reverse=True
     )
+    rerank_rank = {
+        str(hits[i].id): rank
+        for rank, i in enumerate(order, start=1)
+    }
 
-    # 6. Garder les 5 meilleurs
-    return [
-        hit
-        for hit, score in ranked[:K]
-    ]
+    def fused_score(hit):
+        hid = str(hit.id)
+        return (
+            ALPHA / (RRF_K + jina_rank[hid])
+            + (1 - ALPHA) / (RRF_K + rerank_rank[hid])
+        )
+
+    fused = sorted(hits, key=fused_score, reverse=True)
+
+    return fused[:K], hits
 
 
 # ======================================
@@ -203,7 +244,7 @@ for q in questions:
 
     start_time = time.perf_counter()
 
-    hits = retrieve(q["question"])
+    hits, candidates = retrieve(q["question"])
 
     latency = time.perf_counter() - start_time
 
@@ -241,6 +282,10 @@ for q in questions:
     # Hit Rate
     hit_rate = 1 if correct else 0
 
+    # Recall des candidats : plafond atteignable par le reranking
+    candidate_ids = {str(hit.id) for hit in candidates}
+    candidate_recall = len(candidate_ids & relevant) / len(relevant)
+
     results.append({
         "query_id": query_id,
         "retrieved_ids": retrieved,
@@ -249,6 +294,7 @@ for q in questions:
         "mrr": mrr,
         "ndcg": ndcg,
         "hit_rate": hit_rate,
+        "candidate_recall": candidate_recall,
         "latency": latency
     })
 
@@ -275,6 +321,7 @@ for metric in [
     "mrr",
     "ndcg",
     "hit_rate",
+    "candidate_recall",
     "latency"
 ]:
     metrics[metric] = sum(
@@ -304,15 +351,18 @@ output = {
     "method": MODE,
     "collection": COLLECTION,
     "k": K,
-    "candidate_k": CANDIDATE_K if MODE == "jina_rerank" else K,
-    "reranker": RERANK_MODEL if MODE == "jina_rerank" else None,
+    "candidate_k": CANDIDATE_K if USE_RERANK else K,
+    "reranker": RERANK_MODEL if USE_RERANK else None,
+    "alpha": ALPHA if MODE == "jina_rerank_fusion" else None,
+    "rrf_k": RRF_K if MODE == "jina_rerank_fusion" else None,
     "evaluated": len(results),
     "skipped": len(questions) - len(results),
     "metrics": metrics,
     "details": results
 }
 
-output_file = RESULTS_FOLDER / f"results_{MODE}_v2.json"
+suffix = f"_a{ALPHA}" if MODE == "jina_rerank_fusion" else ""
+output_file = RESULTS_FOLDER / f"results_{MODE}{suffix}_v2.json"
 
 with open(output_file, "w", encoding="utf-8") as f:
     json.dump(output, f, indent=2)
