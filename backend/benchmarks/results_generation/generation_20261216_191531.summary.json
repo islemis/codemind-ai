@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-16T19:46:02",
+  "judge": "external (generation_20261216_191531.judgments.json)",
+  "top_k": 7,
+  "questions": [
+    "Q001"
+  ],
+  "summary": {
+    "generated": 1,
+    "errors": 0,
+    "evidence_file_recall": 1.0,
+    "answer_cites_evidence": 1.0,
+    "line_citation_accuracy": 0.7272727272727273,
+    "line_citations_checked": 11,
+    "latency_avg_s": 378.2635745999869,
+    "tool_calls_avg": 3.0,
+    "judged": 1,
+    "correctness_avg": 5.0,
+    "completeness_avg": 5.0,
+    "faithfulness_avg": 4.0,
+    "relevance_avg": 5.0,
+    "correctness_pct_4_or_5": 1.0,
+    "completeness_pct_4_or_5": 1.0,
+    "faithfulness_pct_4_or_5": 1.0,
+    "relevance_pct_4_or_5": 1.0,
+    "answers_with_unsupported_claims": 1.0,
+    "correctness_by_category": {
+      "authentication": 5.0
+    }
+  }
+}

@@ -1,5 +1,6 @@
 qdrant-client
 sentence-transformers
-langchain-google-genai
+langchain-groq
+langgraph
 python-dotenv
 pydantic

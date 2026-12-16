@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-16T20:43:03",
+  "judge": "external (generation_20261216_202743.judgments.json)",
+  "top_k": 7,
+  "generator": "groq:openai/gpt-oss-120b",
+  "questions": [
+    "Q001",
+    "Q004",
+    "Q009",
+    "Q011",
+    "Q012",
+    "Q013",
+    "Q020",
+    "Q023",
+    "Q030",
+    "Q036",
+    "Q037",
+    "Q045",
+    "Q055"
+  ],
+  "summary": {
+    "generated": 13,
+    "errors": 0,
+    "evidence_file_recall": 0.9615384615384616,
+    "answer_cites_evidence": 0.8461538461538461,
+    "line_citation_accuracy": 0.875,
+    "line_citations_checked": 8,
+    "latency_avg_s": 56.382923692303635,
+    "tool_calls_avg": 1.7692307692307692,
+    "judged": 13,
+    "correctness_avg": 4.923076923076923,
+    "completeness_avg": 4.846153846153846,
+    "faithfulness_avg": 4.846153846153846,
+    "relevance_avg": 5.0,
+    "correctness_pct_4_or_5": 1.0,
+    "completeness_pct_4_or_5": 1.0,
+    "faithfulness_pct_4_or_5": 1.0,
+    "relevance_pct_4_or_5": 1.0,
+    "answers_with_unsupported_claims": 0.15384615384615385,
+    "correctness_by_category": {
+      "authentication": 4.666666666666667,
+      "categories": 5.0,
+      "jwt": 5.0,
+      "offers": 5.0,
+      "security": 5.0,
+      "users": 5.0
+    }
+  }
+}

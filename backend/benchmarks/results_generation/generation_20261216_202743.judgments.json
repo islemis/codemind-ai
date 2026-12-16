@@ -1,0 +1,140 @@
+{
+  "Q001": {
+    "correctness": 4,
+    "completeness": 5,
+    "faithfulness": 4,
+    "relevance": 5,
+    "unsupported_claims": [
+      "The exception path is said to give 'typically 409 Conflict'; GlobalExceptionHandler.handleExists actually returns 400 BAD_REQUEST (lines 16-20)"
+    ],
+    "missing_points": [],
+    "justification": "Flow, code and line numbers (AuthController 25-28, AuthService 34-50, UserRepository 14-15) are all correct. Only the guessed HTTP status of the duplicate-email error is wrong, though hedged.",
+    "judge": "claude (verified against source code)"
+  },
+  "Q004": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "relevance": 5,
+    "unsupported_claims": [],
+    "missing_points": [],
+    "justification": "All seven persisted fields and the ROLE_USER default are correct, with correct per-line citations (43-46 exact; username/email ranges include the right line). User.java 18-31 is correct.",
+    "judge": "claude (verified against source code)"
+  },
+  "Q009": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "relevance": 5,
+    "unsupported_claims": [],
+    "missing_points": [],
+    "justification": "message/token fields (AuthResponse 15-16) and construction in AuthService.login (line 60) are exact; quoted code matches the source.",
+    "judge": "claude (verified against source code)"
+  },
+  "Q011": {
+    "correctness": 5,
+    "completeness": 4,
+    "faithfulness": 5,
+    "relevance": 5,
+    "unsupported_claims": [],
+    "missing_points": [
+      "Does not name AuthService.login as the caller of generateToken (only 'after a successful login')"
+    ],
+    "justification": "Claims sub=email, role, iat, exp exactly match JwtUtils 28-35. Calling 'sub' a custom claim is slightly imprecise.",
+    "judge": "claude (verified against source code)"
+  },
+  "Q012": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 4,
+    "relevance": 5,
+    "unsupported_claims": [
+      "'HS256' is not in the code: getSigningKey uses Keys.hmacShaKeyFor, the HMAC-SHA variant depends on key length"
+    ],
+    "missing_points": [],
+    "justification": "Save -> generateToken -> AuthResponse (AuthService 48-50) and the token contents (JwtUtils 28-35, jwt.secret / jwt.expiration) are correct.",
+    "judge": "claude (verified against source code)"
+  },
+  "Q013": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "relevance": 5,
+    "unsupported_claims": [],
+    "missing_points": [],
+    "justification": "AppConfig 28-33 (DaoAuthenticationProvider(userDetailsService) + BCrypt encoder), UserDetailsServiceImpl 20-28 and SecurityConfig line 43 are all exact.",
+    "judge": "claude (verified against source code)"
+  },
+  "Q020": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "relevance": 5,
+    "unsupported_claims": [],
+    "missing_points": [],
+    "justification": "permitAll /api/auth/**, USER/ADMIN for /api/users/**, anyRequest authenticated (SecurityConfig 36-39) and PUT /api/users/update in UserController 40-45: all exact.",
+    "judge": "claude (verified against source code)"
+  },
+  "Q023": {
+    "correctness": 5,
+    "completeness": 4,
+    "faithfulness": 5,
+    "relevance": 5,
+    "unsupported_claims": [],
+    "missing_points": [
+      "Does not point out that the entryPoint field is never wired into exceptionHandling in SecurityConfig"
+    ],
+    "justification": "AuthEntryPointJwt builds the 401 JSON (lines 31-39) and SecurityConfig declares/injects AuthenticationEntryPoint (21-28): correct citations.",
+    "judge": "claude (verified against source code)"
+  },
+  "Q030": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "relevance": 5,
+    "unsupported_claims": [],
+    "missing_points": [],
+    "justification": "JwtAuthFilter + SecurityConfig.addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class) at line 44: correct.",
+    "judge": "claude (verified against source code)"
+  },
+  "Q036": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "relevance": 5,
+    "unsupported_claims": [],
+    "missing_points": [],
+    "justification": "toDto mapping of the 7 fields (UserService 25-34) and its use in getAll (38-42), getById (45-49) and updateUser (73-80) are exact.",
+    "judge": "claude (verified against source code)"
+  },
+  "Q037": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "relevance": 5,
+    "unsupported_claims": [],
+    "missing_points": [],
+    "justification": "password (User line 25) absent from UserDto (7-13); toDto at 25-34. Also correctly notes the offres collection is not exposed.",
+    "judge": "claude (verified against source code)"
+  },
+  "Q045": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "relevance": 5,
+    "unsupported_claims": [],
+    "missing_points": [],
+    "justification": "existsByName in CategoryRepository and RuntimeException('Category already exists') in CategoryService.create (16-18): exact.",
+    "judge": "claude (verified against source code)"
+  },
+  "Q055": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "relevance": 5,
+    "unsupported_claims": [],
+    "missing_points": [],
+    "justification": "toDto in OffreService 82-99 reproduced line by line; OffreDto fields 9-19 with correct types; date set at creation is confirmed by OffreService line 30.",
+    "judge": "claude (verified against source code)"
+  }
+}
