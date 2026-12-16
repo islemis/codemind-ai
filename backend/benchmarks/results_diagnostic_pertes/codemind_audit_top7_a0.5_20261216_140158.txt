@@ -1,0 +1,154 @@
+CODEMIND AI - DIAGNOSTIC DES PERTES TOP 7
+Source (lecture seule) : C:\Users\ASUS\Desktop\codemind-ai\backend\benchmarks\results_hybride\codemind_hybride_a0.5_20261216_135438.json
+Fusion alpha=0.5 ; K=7 ; candidats=20
+Recall@7 historique : 0.8148
+Recall@20 historique : 0.9683
+Chunks pertinents dans Top 20 mais hors Top 7 : 42
+Chunks pertinents absents du Top 20 : 9
+Questions auditees : 44
+Classements modifies depuis l'historique : 0
+
+CAUSES DES CHUNKS PERDUS (classements recalcules) :
+  aucun_des_deux_top7: 27
+  absent_top20: 9
+  jina_top7_mais_exclu_fusion: 9
+  reranker_top7_mais_exclu_fusion: 6
+
+[Q062] Recall@7=0.333 | Q: What happens to category associations when an update request supplies category IDs?
+  PERDU src/main/java/com/example/alloservice/dto/OffreRequest.java :: OffreRequest.java#chunk_1 | Jina=13 CE=13 Fusion=14 | aucun_des_deux_top7 | code>3000=False tokens>512=False
+  PERDU src/main/java/com/example/alloservice/model/Offre.java :: Offre.java#chunk_1 | Jina=6 CE=14 Fusion=8 | jina_top7_mais_exclu_fusion | code>3000=False tokens>512=False
+
+[Q071] Recall@7=0.333 | Q: What happens behind the scenes when someone signs up for a new account?
+  PERDU chunk=3b66a3cb-1c17-5dfd-9e4e-740d9b1ecb92: ABSENT DES 20 CANDIDATS
+  PERDU src/main/java/com/example/alloservice/controller/AuthController.java :: AuthController.java#chunk_1 | Jina=7 CE=11 Fusion=9 | jina_top7_mais_exclu_fusion | code>3000=False tokens>512=False
+
+[Q074] Recall@7=0.333 | Q: What happens if a person tries to sign up using an email address that is already taken?
+  PERDU src/main/java/com/example/alloservice/exception/GlobalExceptionHandler.java :: GlobalExceptionHandler.java#chunk_1 | Jina=19 CE=12 Fusion=14 | aucun_des_deux_top7 | code>3000=False tokens>512=False
+  PERDU src/main/java/com/example/alloservice/repository/UserRepository.java :: UserRepository.java#chunk_1 | Jina=8 CE=10 Fusion=10 | aucun_des_deux_top7 | code>3000=False tokens>512=False
+
+[Q085] Recall@7=0.333 | Q: Is a user’s password included in the profile information sent back to the frontend?
+  PERDU chunk=4af84b31-b899-5b67-b88b-9b900c0b3d0d: ABSENT DES 20 CANDIDATS
+  PERDU chunk=70c4229f-150d-5cb2-8cfa-dc290096e3f3: ABSENT DES 20 CANDIDATS
+
+[Q094] Recall@7=0.333 | Q: How can visitors browse only the offers related to a category they choose?
+  PERDU src/main/java/com/example/alloservice/repository/OffreRepository.java :: OffreRepository.java#chunk_1 | Jina=12 CE=13 Fusion=13 | aucun_des_deux_top7 | code>3000=False tokens>512=False
+  PERDU src/main/java/com/example/alloservice/controller/OffreController.java :: OffreController.java#chunk_2 | Jina=17 CE=4 Fusion=11 | reranker_top7_mais_exclu_fusion | code>3000=False tokens>512=False
+
+[Q100] Recall@7=0.333 | Q: What are the main technologies used to build this backend, and how is the application launched?
+  PERDU chunk=49189d61-3d21-5b1e-8862-7414ec1793c8: ABSENT DES 20 CANDIDATS
+  PERDU pom.xml :: pom.xml#chunk_1 | Jina=20 CE=8 Fusion=16 | aucun_des_deux_top7 | code>3000=False tokens>512=False
+
+[Q008] Recall@7=0.500 | Q: How is the user looked up after login authentication succeeds?
+  PERDU src/main/java/com/example/alloservice/repository/UserRepository.java :: UserRepository.java#chunk_1 | Jina=19 CE=20 Fusion=20 | aucun_des_deux_top7 | code>3000=False tokens>512=False
+
+[Q010] Recall@7=0.500 | Q: What is returned after a successful user registration and where is that response type declared?
+  PERDU src/main/java/com/example/alloservice/dto/AuthResponse.java :: AuthResponse.java#chunk_1 | Jina=8 CE=18 Fusion=15 | aucun_des_deux_top7 | code>3000=False tokens>512=False
+
+[Q011] Recall@7=0.500 | Q: Which claims are placed in the JWT created after login?
+  PERDU src/main/java/com/example/alloservice/service/AuthService.java :: AuthService.java#chunk_3 | Jina=13 CE=5 Fusion=8 | reranker_top7_mais_exclu_fusion | code>3000=False tokens>512=False
+
+[Q016] Recall@7=0.500 | Q: Where is the role claim extracted from a JWT and where is the user role stored?
+  PERDU src/main/java/com/example/alloservice/model/User.java :: User.java#chunk_1 | Jina=19 CE=11 Fusion=16 | aucun_des_deux_top7 | code>3000=False tokens>512=False
+
+[Q019] Recall@7=0.500 | Q: How does a validated JWT produce a Spring Security authentication context?
+  PERDU src/main/java/com/example/alloservice/service/UserDetailsServiceImpl.java :: UserDetailsServiceImpl.java#chunk_1 | Jina=16 CE=17 Fusion=18 | aucun_des_deux_top7 | code>3000=False tokens>512=False
+
+[Q020] Recall@7=0.500 | Q: Which HTTP paths are protected by Spring Security and which controller handles user profile updates?
+  PERDU src/main/java/com/example/alloservice/config/SecurityConfig.java :: SecurityConfig.java#chunk_2 | Jina=2 CE=14 Fusion=8 | jina_top7_mais_exclu_fusion | code>3000=False tokens>512=False
+
+[Q029] Recall@7=0.500 | Q: Where does the application report a missing user during login and during UserDetails loading?
+  PERDU src/main/java/com/example/alloservice/service/AuthService.java :: AuthService.java#chunk_3 | Jina=16 CE=6 Fusion=13 | reranker_top7_mais_exclu_fusion | code>3000=False tokens>512=False
+
+[Q053] Recall@7=0.500 | Q: How does creating a service offer verify that its owner exists?
+  PERDU src/main/java/com/example/alloservice/repository/UserRepository.java :: UserRepository.java#chunk_1 | Jina=17 CE=16 Fusion=18 | aucun_des_deux_top7 | code>3000=False tokens>512=False
+
+[Q073] Recall@7=0.500 | Q: Which details from the sign-up form are kept, and what permissions does a new account get by default?
+  PERDU src/main/java/com/example/alloservice/dto/RegisterRequest.java :: RegisterRequest.java#chunk_1 | Jina=7 CE=14 Fusion=10 | jina_top7_mais_exclu_fusion | code>3000=False tokens>512=False
+
+[Q078] Recall@7=0.500 | Q: If a visitor sends a request without a login token, what does the application do?
+  PERDU src/main/java/com/example/alloservice/config/SecurityConfig.java :: SecurityConfig.java#chunk_2 | Jina=12 CE=13 Fusion=13 | aucun_des_deux_top7 | code>3000=False tokens>512=False
+
+[Q092] Recall@7=0.500 | Q: What happens if someone attempts to post an offer for an account that does not exist?
+  PERDU chunk=3b66a3cb-1c17-5dfd-9e4e-740d9b1ecb92: ABSENT DES 20 CANDIDATS
+
+[Q093] Recall@7=0.500 | Q: What information does the frontend receive when displaying the details of an offer?
+  PERDU src/main/java/com/example/alloservice/service/OffreService.java :: OffreService.java#chunk_4 | Jina=11 CE=6 Fusion=8 | reranker_top7_mais_exclu_fusion | code>3000=False tokens>512=False
+
+[Q017] Recall@7=0.600 | Q: How is a bearer token validated against stored user details in the authentication filter?
+  PERDU src/main/java/com/example/alloservice/service/UserDetailsServiceImpl.java :: UserDetailsServiceImpl.java#chunk_1 | Jina=17 CE=13 Fusion=17 | aucun_des_deux_top7 | code>3000=False tokens>512=False
+  PERDU src/main/java/com/example/alloservice/Security/JwtUtils.java :: JwtUtils.java#chunk_3 | Jina=8 CE=10 Fusion=9 | aucun_des_deux_top7 | code>3000=False tokens>512=False
+
+[Q001] Recall@7=0.667 | Q: Trace how POST /api/auth/register validates duplicate email addresses and saves a new user.
+  PERDU src/main/java/com/example/alloservice/repository/UserRepository.java :: UserRepository.java#chunk_1 | Jina=17 CE=15 Fusion=18 | aucun_des_deux_top7 | code>3000=False tokens>512=False
+
+[Q002] Recall@7=0.667 | Q: Trace how POST /api/auth/login verifies credentials and issues a JWT token.
+  PERDU src/main/java/com/example/alloservice/Security/JwtUtils.java :: JwtUtils.java#chunk_2 | Jina=13 CE=3 Fusion=8 | reranker_top7_mais_exclu_fusion | code>3000=False tokens>512=False
+
+[Q003] Recall@7=0.667 | Q: How do the login request fields reach the AuthenticationManager?
+  PERDU src/main/java/com/example/alloservice/dto/LoginRequest.java :: LoginRequest.java#chunk_1 | Jina=8 CE=10 Fusion=10 | aucun_des_deux_top7 | code>3000=False tokens>512=False
+
+[Q005] Recall@7=0.667 | Q: Where is duplicate-email registration rejected and how is that exception converted to an HTTP response?
+  PERDU chunk=3b66a3cb-1c17-5dfd-9e4e-740d9b1ecb92: ABSENT DES 20 CANDIDATS
+
+[Q024] Recall@7=0.667 | Q: How is the JWT signing key used in token generation, and which Maven library implements JWT operations?
+  PERDU pom.xml :: pom.xml#chunk_2 | Jina=6 CE=11 Fusion=9 | jina_top7_mais_exclu_fusion | code>3000=False tokens>512=False
+
+[Q025] Recall@7=0.667 | Q: How is email used as the username for both password authentication and JWT identity?
+  PERDU src/main/java/com/example/alloservice/service/UserDetailsServiceImpl.java :: UserDetailsServiceImpl.java#chunk_1 | Jina=9 CE=14 Fusion=13 | aucun_des_deux_top7 | code>3000=False tokens>512=False
+
+[Q033] Recall@7=0.667 | Q: Trace DELETE /api/users/delete/{id} from endpoint to database deletion.
+  PERDU src/main/java/com/example/alloservice/repository/UserRepository.java :: UserRepository.java#chunk_1 | Jina=18 CE=16 Fusion=20 | aucun_des_deux_top7 | code>3000=False tokens>512=False
+
+[Q035] Recall@7=0.667 | Q: Where can a profile update change the role field, and how does the security configuration use roles?
+  PERDU chunk=4af84b31-b899-5b67-b88b-9b900c0b3d0d: ABSENT DES 20 CANDIDATS
+
+[Q044] Recall@7=0.667 | Q: Trace POST /api/categories from controller through duplicate-name check to persistence.
+  PERDU src/main/java/com/example/alloservice/repository/CategoryRepository.java :: CategoryRepository.java#chunk_1 | Jina=8 CE=15 Fusion=13 | aucun_des_deux_top7 | code>3000=False tokens>512=False
+
+[Q051] Recall@7=0.667 | Q: How does GET /api/offres/category/{categoryId} search for offers assigned to a category?
+  PERDU src/main/java/com/example/alloservice/repository/OffreRepository.java :: OffreRepository.java#chunk_1 | Jina=10 CE=9 Fusion=11 | aucun_des_deux_top7 | code>3000=False tokens>512=False
+
+[Q056] Recall@7=0.667 | Q: Trace GET /api/offres from controller through repository to the returned DTO list.
+  PERDU src/main/java/com/example/alloservice/repository/OffreRepository.java :: OffreRepository.java#chunk_1 | Jina=11 CE=11 Fusion=11 | aucun_des_deux_top7 | code>3000=False tokens>512=False
+
+[Q059] Recall@7=0.667 | Q: How is an offer filtered by category from the HTTP route to the database query?
+  PERDU src/main/java/com/example/alloservice/repository/OffreRepository.java :: OffreRepository.java#chunk_1 | Jina=9 CE=15 Fusion=14 | aucun_des_deux_top7 | code>3000=False tokens>512=False
+
+[Q064] Recall@7=0.667 | Q: Which model relationships connect an offer to its creator, categories and images?
+  PERDU src/main/java/com/example/alloservice/model/User.java :: User.java#chunk_1 | Jina=8 CE=11 Fusion=10 | aucun_des_deux_top7 | code>3000=False tokens>512=False
+
+[Q066] Recall@7=0.667 | Q: How are keyword search results transformed into DTOs containing supplier and category information?
+  PERDU src/main/java/com/example/alloservice/service/OffreService.java :: OffreService.java#chunk_3 | Jina=6 CE=8 Fusion=8 | jina_top7_mais_exclu_fusion | code>3000=False tokens>512=False
+
+[Q067] Recall@7=0.667 | Q: How does uploading an image connect uploaded file bytes to a persisted service offer?
+  PERDU src/main/java/com/example/alloservice/model/Offre.java :: Offre.java#chunk_1 | Jina=5 CE=12 Fusion=8 | jina_top7_mais_exclu_fusion | code>3000=False tokens>512=False
+
+[Q069] Recall@7=0.667 | Q: How does an offer response expose image URLs even though the image bytes belong to ImageData?
+  PERDU src/main/java/com/example/alloservice/dto/OffreDto.java :: OffreDto.java#chunk_1 | Jina=6 CE=17 Fusion=11 | jina_top7_mais_exclu_fusion | code>3000=False tokens>512=False
+
+[Q072] Recall@7=0.667 | Q: What happens from the moment someone enters their login details until they are signed in?
+  PERDU src/main/java/com/example/alloservice/Security/JwtUtils.java :: JwtUtils.java#chunk_2 | Jina=12 CE=11 Fusion=12 | aucun_des_deux_top7 | code>3000=False tokens>512=False
+
+[Q082] Recall@7=0.667 | Q: What happens if someone requests a user account that cannot be found?
+  PERDU chunk=2b3aa740-5a01-5363-a84e-3c89bbae57a9: ABSENT DES 20 CANDIDATS
+
+[Q084] Recall@7=0.667 | Q: Can the profile update feature modify a person’s permission level, and where is that handled?
+  PERDU src/main/java/com/example/alloservice/dto/UserDto.java :: UserDto.java#chunk_1 | Jina=20 CE=18 Fusion=20 | aucun_des_deux_top7 | code>3000=False tokens>512=False
+
+[Q090] Recall@7=0.667 | Q: How are the categories selected by a person attached to a newly created offer?
+  PERDU src/main/java/com/example/alloservice/dto/OffreRequest.java :: OffreRequest.java#chunk_1 | Jina=6 CE=15 Fusion=10 | jina_top7_mais_exclu_fusion | code>3000=False tokens>512=False
+
+[Q095] Recall@7=0.667 | Q: How does the application find offers when someone searches using only part of a title?
+  PERDU chunk=bed2bc71-8c4f-5f92-9fde-3e9750bca4c5: ABSENT DES 20 CANDIDATS
+
+[Q097] Recall@7=0.667 | Q: How are an offer’s owner, categories, and pictures connected in the database?
+  PERDU src/main/java/com/example/alloservice/model/User.java :: User.java#chunk_1 | Jina=12 CE=17 Fusion=15 | aucun_des_deux_top7 | code>3000=False tokens>512=False
+
+[Q099] Recall@7=0.667 | Q: How are links to an offer’s pictures included in its details without sending the image files themselves?
+  PERDU src/main/java/com/example/alloservice/dto/OffreDto.java :: OffreDto.java#chunk_1 | Jina=8 CE=6 Fusion=8 | reranker_top7_mais_exclu_fusion | code>3000=False tokens>512=False
+
+[Q063] Recall@7=0.750 | Q: Trace DELETE /api/offres/{id} from the controller to JPA deletion.
+  PERDU src/main/java/com/example/alloservice/repository/OffreRepository.java :: OffreRepository.java#chunk_1 | Jina=12 CE=8 Fusion=10 | aucun_des_deux_top7 | code>3000=False tokens>512=False
+
+[Q077] Recall@7=0.800 | Q: How does the server check that a token still matches a user and has not expired?
+  PERDU src/main/java/com/example/alloservice/service/UserDetailsServiceImpl.java :: UserDetailsServiceImpl.java#chunk_1 | Jina=18 CE=10 Fusion=15 | aucun_des_deux_top7 | code>3000=False tokens>512=False

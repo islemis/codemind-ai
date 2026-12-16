@@ -1,0 +1,3648 @@
+{
+  "method": "jina_rerank_fusion",
+  "collection": "codemind_code_jina",
+  "k": 7,
+  "candidate_k": 20,
+  "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "alpha": 0.7,
+  "rrf_k": 60,
+  "evaluated": 100,
+  "skipped": 0,
+  "metrics": {
+    "precision": 0.27285714285714285,
+    "recall": 0.7756666666666666,
+    "mrr": 0.7912619047619047,
+    "ndcg": 0.6990057754252699,
+    "hit_rate": 0.97,
+    "candidate_recall": 0.9683333333333333,
+    "latency": 1.4417820969969035
+  },
+  "diagnostic_summary": {
+    "jina": {
+      "precision": 0.27,
+      "recall": 0.772
+    },
+    "reranker": {
+      "precision": 0.2614285714285714,
+      "recall": 0.7431666666666666
+    },
+    "fusion": {
+      "precision": 0.27285714285714285,
+      "recall": 0.7756666666666666
+    }
+  },
+  "details": [
+    {
+      "query_id": "Q001",
+      "retrieved_ids": [
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7",
+        "d1a86f40-d685-5326-9657-8c878b5f2dcf",
+        "d1c8fb9e-8118-523c-8309-2865a00b44e7",
+        "750d93af-8bec-53c0-a064-c2d6618f02ac",
+        "e51e6912-8f34-5311-8ef0-d291ae3bf7b7",
+        "0d776755-81a5-50e3-9513-1d24582ce2cb",
+        "9fea2d04-727d-54ba-bc33-c49df7c85e00"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 0.7653606369886217,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.5328733999631368,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "3b66a3cb-1c17-5dfd-9e4e-740d9b1ecb92"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q002",
+      "retrieved_ids": [
+        "4edafa53-beea-5dcf-aed1-c7b46ca455f2",
+        "300d963c-789b-5973-bdcf-035cdf8fee98",
+        "0d776755-81a5-50e3-9513-1d24582ce2cb",
+        "5730fcb7-b5e2-5556-8476-2877a35cdf85",
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7",
+        "d1c8fb9e-8118-523c-8309-2865a00b44e7",
+        "9fea2d04-727d-54ba-bc33-c49df7c85e00"
+      ],
+      "precision": 0.14285714285714285,
+      "recall": 0.3333333333333333,
+      "mrr": 1.0,
+      "ndcg": 0.46927872602275644,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.5180744000244886,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        },
+        "fusion": {
+          "precision": 0.14285714285714285,
+          "recall": 0.3333333333333333
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "587108c3-08b6-5459-904d-9618d6d3bc3e",
+        "d1a86f40-d685-5326-9657-8c878b5f2dcf"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q003",
+      "retrieved_ids": [
+        "0d776755-81a5-50e3-9513-1d24582ce2cb",
+        "5730fcb7-b5e2-5556-8476-2877a35cdf85",
+        "4edafa53-beea-5dcf-aed1-c7b46ca455f2",
+        "d1c8fb9e-8118-523c-8309-2865a00b44e7",
+        "9fea2d04-727d-54ba-bc33-c49df7c85e00",
+        "300d963c-789b-5973-bdcf-035cdf8fee98",
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7"
+      ],
+      "precision": 0.14285714285714285,
+      "recall": 0.3333333333333333,
+      "mrr": 0.3333333333333333,
+      "ndcg": 0.23463936301137822,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4848727000062354,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        },
+        "reranker": {
+          "precision": 0.14285714285714285,
+          "recall": 0.3333333333333333
+        },
+        "fusion": {
+          "precision": 0.14285714285714285,
+          "recall": 0.3333333333333333
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "3d4cedf8-a568-5688-95b5-e2ec2d49ff04",
+        "d1a86f40-d685-5326-9657-8c878b5f2dcf"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q004",
+      "retrieved_ids": [
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7",
+        "e51e6912-8f34-5311-8ef0-d291ae3bf7b7",
+        "815dead3-d050-5d5b-a7e2-c5f5ad2a5408",
+        "d1c8fb9e-8118-523c-8309-2865a00b44e7",
+        "0d776755-81a5-50e3-9513-1d24582ce2cb",
+        "d7f73a7a-335f-58d9-ba46-713541f44131",
+        "608eb757-6681-5ad3-8acb-41d6132becf5"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.5517313000163995,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q005",
+      "retrieved_ids": [
+        "2b3aa740-5a01-5363-a84e-3c89bbae57a9",
+        "baa698cb-c524-51ff-868b-cfc749737107",
+        "0d5f3bd6-1004-54b9-85df-c9708e5ce9df",
+        "300d963c-789b-5973-bdcf-035cdf8fee98",
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7",
+        "d1c8fb9e-8118-523c-8309-2865a00b44e7",
+        "d1a86f40-d685-5326-9657-8c878b5f2dcf"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 0.6508205185601091,
+      "hit_rate": 1,
+      "candidate_recall": 0.6666666666666666,
+      "latency": 1.4104535999940708,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        },
+        "reranker": {
+          "precision": 0.14285714285714285,
+          "recall": 0.3333333333333333
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": [
+        "3b66a3cb-1c17-5dfd-9e4e-740d9b1ecb92"
+      ]
+    },
+    {
+      "query_id": "Q006",
+      "retrieved_ids": [
+        "bd69d171-80af-5dab-bd4a-b7912d9e59e5",
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7",
+        "d1c8fb9e-8118-523c-8309-2865a00b44e7",
+        "d7f73a7a-335f-58d9-ba46-713541f44131",
+        "e44d895a-ac99-5683-a20e-9b34e50b08c4",
+        "f0f4eb96-b28d-58ce-a6ae-71716362b0db",
+        "4edafa53-beea-5dcf-aed1-c7b46ca455f2"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.5220119999721646,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q007",
+      "retrieved_ids": [
+        "bd69d171-80af-5dab-bd4a-b7912d9e59e5",
+        "4edafa53-beea-5dcf-aed1-c7b46ca455f2",
+        "0d776755-81a5-50e3-9513-1d24582ce2cb",
+        "d1c8fb9e-8118-523c-8309-2865a00b44e7",
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7",
+        "f0f4eb96-b28d-58ce-a6ae-71716362b0db",
+        "e44d895a-ac99-5683-a20e-9b34e50b08c4"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4376577999792062,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q008",
+      "retrieved_ids": [
+        "0d776755-81a5-50e3-9513-1d24582ce2cb",
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7",
+        "d1c8fb9e-8118-523c-8309-2865a00b44e7",
+        "4edafa53-beea-5dcf-aed1-c7b46ca455f2",
+        "d7f73a7a-335f-58d9-ba46-713541f44131",
+        "608eb757-6681-5ad3-8acb-41d6132becf5",
+        "750d93af-8bec-53c0-a064-c2d6618f02ac"
+      ],
+      "precision": 0.14285714285714285,
+      "recall": 0.5,
+      "mrr": 0.25,
+      "ndcg": 0.2640681225725909,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4882859000354074,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        },
+        "reranker": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        },
+        "fusion": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "3b66a3cb-1c17-5dfd-9e4e-740d9b1ecb92"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q009",
+      "retrieved_ids": [
+        "300d963c-789b-5973-bdcf-035cdf8fee98",
+        "3d4cedf8-a568-5688-95b5-e2ec2d49ff04",
+        "4edafa53-beea-5dcf-aed1-c7b46ca455f2",
+        "322ee765-9d5f-574f-920f-2978e8758199",
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7",
+        "d1a86f40-d685-5326-9657-8c878b5f2dcf",
+        "d1c8fb9e-8118-523c-8309-2865a00b44e7"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 0.3333333333333333,
+      "ndcg": 0.5706417189553201,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4150315999868326,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q010",
+      "retrieved_ids": [
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7",
+        "d1a86f40-d685-5326-9657-8c878b5f2dcf",
+        "4edafa53-beea-5dcf-aed1-c7b46ca455f2",
+        "300d963c-789b-5973-bdcf-035cdf8fee98",
+        "d1c8fb9e-8118-523c-8309-2865a00b44e7",
+        "ca3d350d-13a5-5fb6-9b17-03d9d6f95b9e",
+        "70c4229f-150d-5cb2-8cfa-dc290096e3f3"
+      ],
+      "precision": 0.14285714285714285,
+      "recall": 0.5,
+      "mrr": 1.0,
+      "ndcg": 0.6131471927654584,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.5029324000352062,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        },
+        "reranker": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        },
+        "fusion": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "322ee765-9d5f-574f-920f-2978e8758199"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q011",
+      "retrieved_ids": [
+        "a25a9983-5921-561d-86fc-9f7a8ac19094",
+        "587108c3-08b6-5459-904d-9618d6d3bc3e",
+        "0d776755-81a5-50e3-9513-1d24582ce2cb",
+        "300d963c-789b-5973-bdcf-035cdf8fee98",
+        "5730fcb7-b5e2-5556-8476-2877a35cdf85",
+        "fa6f5069-b827-5b04-9ce3-a28dacc4221d",
+        "9fea2d04-727d-54ba-bc33-c49df7c85e00"
+      ],
+      "precision": 0.14285714285714285,
+      "recall": 0.5,
+      "mrr": 0.5,
+      "ndcg": 0.38685280723454163,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4133979000034742,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "4edafa53-beea-5dcf-aed1-c7b46ca455f2"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q012",
+      "retrieved_ids": [
+        "587108c3-08b6-5459-904d-9618d6d3bc3e",
+        "a25a9983-5921-561d-86fc-9f7a8ac19094",
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7",
+        "fa6f5069-b827-5b04-9ce3-a28dacc4221d",
+        "300d963c-789b-5973-bdcf-035cdf8fee98",
+        "5730fcb7-b5e2-5556-8476-2877a35cdf85",
+        "0d776755-81a5-50e3-9513-1d24582ce2cb"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.9197207891481876,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.3943719000089914,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q013",
+      "retrieved_ids": [
+        "bd69d171-80af-5dab-bd4a-b7912d9e59e5",
+        "d7f73a7a-335f-58d9-ba46-713541f44131",
+        "d1c8fb9e-8118-523c-8309-2865a00b44e7",
+        "608eb757-6681-5ad3-8acb-41d6132becf5",
+        "ca3d350d-13a5-5fb6-9b17-03d9d6f95b9e",
+        "f0f4eb96-b28d-58ce-a6ae-71716362b0db",
+        "e2023ef8-4b15-5d3b-8bb5-b76b9681cf21"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4105152999982238,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q014",
+      "retrieved_ids": [
+        "815dead3-d050-5d5b-a7e2-c5f5ad2a5408",
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7",
+        "d1c8fb9e-8118-523c-8309-2865a00b44e7",
+        "e51e6912-8f34-5311-8ef0-d291ae3bf7b7",
+        "d7f73a7a-335f-58d9-ba46-713541f44131",
+        "bd69d171-80af-5dab-bd4a-b7912d9e59e5",
+        "3d4cedf8-a568-5688-95b5-e2ec2d49ff04"
+      ],
+      "precision": 0.42857142857142855,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.8385465274895063,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.48678460001247,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q015",
+      "retrieved_ids": [
+        "587108c3-08b6-5459-904d-9618d6d3bc3e",
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7",
+        "a25a9983-5921-561d-86fc-9f7a8ac19094",
+        "4edafa53-beea-5dcf-aed1-c7b46ca455f2",
+        "0d776755-81a5-50e3-9513-1d24582ce2cb",
+        "fa6f5069-b827-5b04-9ce3-a28dacc4221d",
+        "d1c8fb9e-8118-523c-8309-2865a00b44e7"
+      ],
+      "precision": 0.14285714285714285,
+      "recall": 0.5,
+      "mrr": 1.0,
+      "ndcg": 0.6131471927654584,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.3315590000129305,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "815dead3-d050-5d5b-a7e2-c5f5ad2a5408"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q016",
+      "retrieved_ids": [
+        "587108c3-08b6-5459-904d-9618d6d3bc3e",
+        "a25a9983-5921-561d-86fc-9f7a8ac19094",
+        "0d776755-81a5-50e3-9513-1d24582ce2cb",
+        "5730fcb7-b5e2-5556-8476-2877a35cdf85",
+        "fa6f5069-b827-5b04-9ce3-a28dacc4221d",
+        "9fea2d04-727d-54ba-bc33-c49df7c85e00",
+        "300d963c-789b-5973-bdcf-035cdf8fee98"
+      ],
+      "precision": 0.14285714285714285,
+      "recall": 0.5,
+      "mrr": 1.0,
+      "ndcg": 0.6131471927654584,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.3771294999751262,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        },
+        "reranker": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        },
+        "fusion": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "815dead3-d050-5d5b-a7e2-c5f5ad2a5408"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q017",
+      "retrieved_ids": [
+        "0d776755-81a5-50e3-9513-1d24582ce2cb",
+        "9fea2d04-727d-54ba-bc33-c49df7c85e00",
+        "e2023ef8-4b15-5d3b-8bb5-b76b9681cf21",
+        "5730fcb7-b5e2-5556-8476-2877a35cdf85",
+        "300d963c-789b-5973-bdcf-035cdf8fee98",
+        "e44d895a-ac99-5683-a20e-9b34e50b08c4",
+        "fa6f5069-b827-5b04-9ce3-a28dacc4221d"
+      ],
+      "precision": 0.42857142857142855,
+      "recall": 0.6,
+      "mrr": 1.0,
+      "ndcg": 0.6661998717660157,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4621961999800988,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 0.4
+        },
+        "reranker": {
+          "precision": 0.42857142857142855,
+          "recall": 0.6
+        },
+        "fusion": {
+          "precision": 0.42857142857142855,
+          "recall": 0.6
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "587108c3-08b6-5459-904d-9618d6d3bc3e",
+        "d7f73a7a-335f-58d9-ba46-713541f44131"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q018",
+      "retrieved_ids": [
+        "9fea2d04-727d-54ba-bc33-c49df7c85e00",
+        "0d776755-81a5-50e3-9513-1d24582ce2cb",
+        "e2023ef8-4b15-5d3b-8bb5-b76b9681cf21",
+        "e44d895a-ac99-5683-a20e-9b34e50b08c4",
+        "300d963c-789b-5973-bdcf-035cdf8fee98",
+        "5730fcb7-b5e2-5556-8476-2877a35cdf85",
+        "fa6f5069-b827-5b04-9ce3-a28dacc4221d"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.8772153153380493,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4504355999524705,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q019",
+      "retrieved_ids": [
+        "5730fcb7-b5e2-5556-8476-2877a35cdf85",
+        "a25a9983-5921-561d-86fc-9f7a8ac19094",
+        "e2023ef8-4b15-5d3b-8bb5-b76b9681cf21",
+        "0d776755-81a5-50e3-9513-1d24582ce2cb",
+        "f0f4eb96-b28d-58ce-a6ae-71716362b0db",
+        "300d963c-789b-5973-bdcf-035cdf8fee98",
+        "9fea2d04-727d-54ba-bc33-c49df7c85e00"
+      ],
+      "precision": 0.14285714285714285,
+      "recall": 0.5,
+      "mrr": 0.25,
+      "ndcg": 0.2640681225725909,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.381449899985455,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        },
+        "reranker": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        },
+        "fusion": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "d7f73a7a-335f-58d9-ba46-713541f44131"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q020",
+      "retrieved_ids": [
+        "608eb757-6681-5ad3-8acb-41d6132becf5",
+        "750d93af-8bec-53c0-a064-c2d6618f02ac",
+        "e44d895a-ac99-5683-a20e-9b34e50b08c4",
+        "ca3d350d-13a5-5fb6-9b17-03d9d6f95b9e",
+        "e2023ef8-4b15-5d3b-8bb5-b76b9681cf21",
+        "f0f4eb96-b28d-58ce-a6ae-71716362b0db",
+        "d7f73a7a-335f-58d9-ba46-713541f44131"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.9197207891481876,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4062106999917887,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q021",
+      "retrieved_ids": [
+        "e44d895a-ac99-5683-a20e-9b34e50b08c4",
+        "f0f4eb96-b28d-58ce-a6ae-71716362b0db",
+        "608eb757-6681-5ad3-8acb-41d6132becf5",
+        "300d963c-789b-5973-bdcf-035cdf8fee98",
+        "d1a86f40-d685-5326-9657-8c878b5f2dcf",
+        "d1c8fb9e-8118-523c-8309-2865a00b44e7",
+        "5730fcb7-b5e2-5556-8476-2877a35cdf85"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.8503449055347546,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.586075900006108,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q022",
+      "retrieved_ids": [
+        "9fea2d04-727d-54ba-bc33-c49df7c85e00",
+        "e44d895a-ac99-5683-a20e-9b34e50b08c4",
+        "0d776755-81a5-50e3-9513-1d24582ce2cb",
+        "e2023ef8-4b15-5d3b-8bb5-b76b9681cf21",
+        "fa6f5069-b827-5b04-9ce3-a28dacc4221d",
+        "587108c3-08b6-5459-904d-9618d6d3bc3e",
+        "300d963c-789b-5973-bdcf-035cdf8fee98"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4014619000372477,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q023",
+      "retrieved_ids": [
+        "300d963c-789b-5973-bdcf-035cdf8fee98",
+        "5730fcb7-b5e2-5556-8476-2877a35cdf85",
+        "e44d895a-ac99-5683-a20e-9b34e50b08c4",
+        "9fea2d04-727d-54ba-bc33-c49df7c85e00",
+        "0d776755-81a5-50e3-9513-1d24582ce2cb",
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7",
+        "e2023ef8-4b15-5d3b-8bb5-b76b9681cf21"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.9197207891481876,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4462327999644913,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q024",
+      "retrieved_ids": [
+        "fa6f5069-b827-5b04-9ce3-a28dacc4221d",
+        "587108c3-08b6-5459-904d-9618d6d3bc3e",
+        "a25a9983-5921-561d-86fc-9f7a8ac19094",
+        "300d963c-789b-5973-bdcf-035cdf8fee98",
+        "9fea2d04-727d-54ba-bc33-c49df7c85e00",
+        "5730fcb7-b5e2-5556-8476-2877a35cdf85",
+        "0d776755-81a5-50e3-9513-1d24582ce2cb"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 0.7653606369886217,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4244367000064813,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "49189d61-3d21-5b1e-8862-7414ec1793c8"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q025",
+      "retrieved_ids": [
+        "0d776755-81a5-50e3-9513-1d24582ce2cb",
+        "9fea2d04-727d-54ba-bc33-c49df7c85e00",
+        "4edafa53-beea-5dcf-aed1-c7b46ca455f2",
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7",
+        "d1c8fb9e-8118-523c-8309-2865a00b44e7",
+        "a25a9983-5921-561d-86fc-9f7a8ac19094",
+        "5730fcb7-b5e2-5556-8476-2877a35cdf85"
+      ],
+      "precision": 0.14285714285714285,
+      "recall": 0.3333333333333333,
+      "mrr": 0.3333333333333333,
+      "ndcg": 0.23463936301137822,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.3781467999797314,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.14285714285714285,
+          "recall": 0.3333333333333333
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        },
+        "fusion": {
+          "precision": 0.14285714285714285,
+          "recall": 0.3333333333333333
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "587108c3-08b6-5459-904d-9618d6d3bc3e",
+        "d7f73a7a-335f-58d9-ba46-713541f44131"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q026",
+      "retrieved_ids": [
+        "300d963c-789b-5973-bdcf-035cdf8fee98",
+        "4edafa53-beea-5dcf-aed1-c7b46ca455f2",
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7",
+        "d1c8fb9e-8118-523c-8309-2865a00b44e7",
+        "0d776755-81a5-50e3-9513-1d24582ce2cb",
+        "5730fcb7-b5e2-5556-8476-2877a35cdf85",
+        "d1a86f40-d685-5326-9657-8c878b5f2dcf"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.3843527999706566,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q027",
+      "retrieved_ids": [
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7",
+        "2b3aa740-5a01-5363-a84e-3c89bbae57a9",
+        "750d93af-8bec-53c0-a064-c2d6618f02ac",
+        "4edafa53-beea-5dcf-aed1-c7b46ca455f2",
+        "3b66a3cb-1c17-5dfd-9e4e-740d9b1ecb92",
+        "d1c8fb9e-8118-523c-8309-2865a00b44e7",
+        "d1a86f40-d685-5326-9657-8c878b5f2dcf"
+      ],
+      "precision": 0.42857142857142855,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.9469024295259745,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4155551999574527,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q028",
+      "retrieved_ids": [
+        "e44d895a-ac99-5683-a20e-9b34e50b08c4",
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7",
+        "f0f4eb96-b28d-58ce-a6ae-71716362b0db",
+        "d1c8fb9e-8118-523c-8309-2865a00b44e7",
+        "608eb757-6681-5ad3-8acb-41d6132becf5",
+        "d7f73a7a-335f-58d9-ba46-713541f44131",
+        "0d776755-81a5-50e3-9513-1d24582ce2cb"
+      ],
+      "precision": 0.42857142857142855,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.9325210919548239,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.370369199954439,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        },
+        "reranker": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q029",
+      "retrieved_ids": [
+        "d7f73a7a-335f-58d9-ba46-713541f44131",
+        "0d776755-81a5-50e3-9513-1d24582ce2cb",
+        "608eb757-6681-5ad3-8acb-41d6132becf5",
+        "ca3d350d-13a5-5fb6-9b17-03d9d6f95b9e",
+        "9fea2d04-727d-54ba-bc33-c49df7c85e00",
+        "750d93af-8bec-53c0-a064-c2d6618f02ac",
+        "e2023ef8-4b15-5d3b-8bb5-b76b9681cf21"
+      ],
+      "precision": 0.14285714285714285,
+      "recall": 0.5,
+      "mrr": 1.0,
+      "ndcg": 0.6131471927654584,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.3815932999714278,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "4edafa53-beea-5dcf-aed1-c7b46ca455f2"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q030",
+      "retrieved_ids": [
+        "9fea2d04-727d-54ba-bc33-c49df7c85e00",
+        "e2023ef8-4b15-5d3b-8bb5-b76b9681cf21",
+        "0d776755-81a5-50e3-9513-1d24582ce2cb",
+        "e44d895a-ac99-5683-a20e-9b34e50b08c4",
+        "5730fcb7-b5e2-5556-8476-2877a35cdf85",
+        "300d963c-789b-5973-bdcf-035cdf8fee98",
+        "587108c3-08b6-5459-904d-9618d6d3bc3e"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.8772153153380493,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4324609000468627,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q031",
+      "retrieved_ids": [
+        "608eb757-6681-5ad3-8acb-41d6132becf5",
+        "ca3d350d-13a5-5fb6-9b17-03d9d6f95b9e",
+        "70c4229f-150d-5cb2-8cfa-dc290096e3f3",
+        "e425e0cf-d1e6-52ca-b69d-34547bf2bf22",
+        "bed2bc71-8c4f-5f92-9fde-3e9750bca4c5",
+        "fc8a496f-a4ee-5bdb-9d52-20b44fde4d13",
+        "ad9659ea-0c9a-5b64-a0f0-c28d77831f91"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.9197207891481876,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.5336421999963932,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q032",
+      "retrieved_ids": [
+        "750d93af-8bec-53c0-a064-c2d6618f02ac",
+        "608eb757-6681-5ad3-8acb-41d6132becf5",
+        "70c4229f-150d-5cb2-8cfa-dc290096e3f3",
+        "ca3d350d-13a5-5fb6-9b17-03d9d6f95b9e",
+        "2b3aa740-5a01-5363-a84e-3c89bbae57a9",
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7",
+        "d1c8fb9e-8118-523c-8309-2865a00b44e7"
+      ],
+      "precision": 0.42857142857142855,
+      "recall": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.7122630665145961,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.51335929997731,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q033",
+      "retrieved_ids": [
+        "e1078c4b-7db5-526e-b4e2-b184186d29aa",
+        "e425e0cf-d1e6-52ca-b69d-34547bf2bf22",
+        "70c4229f-150d-5cb2-8cfa-dc290096e3f3",
+        "608eb757-6681-5ad3-8acb-41d6132becf5",
+        "7ef44268-a255-5c7b-9e08-7cdbc8f969c7",
+        "ad9659ea-0c9a-5b64-a0f0-c28d77831f91",
+        "ca3d350d-13a5-5fb6-9b17-03d9d6f95b9e"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 0.6666666666666666,
+      "mrr": 0.3333333333333333,
+      "ndcg": 0.4367467095119258,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4847929999814369,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "3b66a3cb-1c17-5dfd-9e4e-740d9b1ecb92"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q034",
+      "retrieved_ids": [
+        "750d93af-8bec-53c0-a064-c2d6618f02ac",
+        "608eb757-6681-5ad3-8acb-41d6132becf5",
+        "0d776755-81a5-50e3-9513-1d24582ce2cb",
+        "ca3d350d-13a5-5fb6-9b17-03d9d6f95b9e",
+        "d7f73a7a-335f-58d9-ba46-713541f44131",
+        "70c4229f-150d-5cb2-8cfa-dc290096e3f3",
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.3838868000311777,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q035",
+      "retrieved_ids": [
+        "750d93af-8bec-53c0-a064-c2d6618f02ac",
+        "608eb757-6681-5ad3-8acb-41d6132becf5",
+        "d7f73a7a-335f-58d9-ba46-713541f44131",
+        "f0f4eb96-b28d-58ce-a6ae-71716362b0db",
+        "e44d895a-ac99-5683-a20e-9b34e50b08c4",
+        "bd69d171-80af-5dab-bd4a-b7912d9e59e5",
+        "0d776755-81a5-50e3-9513-1d24582ce2cb"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 0.6508205185601091,
+      "hit_rate": 1,
+      "candidate_recall": 0.6666666666666666,
+      "latency": 1.440787100000307,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        },
+        "reranker": {
+          "precision": 0.14285714285714285,
+          "recall": 0.3333333333333333
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": [
+        "4af84b31-b899-5b67-b88b-9b900c0b3d0d"
+      ]
+    },
+    {
+      "query_id": "Q036",
+      "retrieved_ids": [
+        "70c4229f-150d-5cb2-8cfa-dc290096e3f3",
+        "750d93af-8bec-53c0-a064-c2d6618f02ac",
+        "ca3d350d-13a5-5fb6-9b17-03d9d6f95b9e",
+        "4af84b31-b899-5b67-b88b-9b900c0b3d0d",
+        "608eb757-6681-5ad3-8acb-41d6132becf5",
+        "815dead3-d050-5d5b-a7e2-c5f5ad2a5408",
+        "d7f73a7a-335f-58d9-ba46-713541f44131"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.8772153153380493,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4253701000125147,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q037",
+      "retrieved_ids": [
+        "4af84b31-b899-5b67-b88b-9b900c0b3d0d",
+        "ca3d350d-13a5-5fb6-9b17-03d9d6f95b9e",
+        "750d93af-8bec-53c0-a064-c2d6618f02ac",
+        "70c4229f-150d-5cb2-8cfa-dc290096e3f3",
+        "815dead3-d050-5d5b-a7e2-c5f5ad2a5408",
+        "d7f73a7a-335f-58d9-ba46-713541f44131",
+        "e51e6912-8f34-5311-8ef0-d291ae3bf7b7"
+      ],
+      "precision": 0.42857142857142855,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.8529278650606567,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.5256002999958582,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        },
+        "fusion": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q038",
+      "retrieved_ids": [
+        "815dead3-d050-5d5b-a7e2-c5f5ad2a5408",
+        "ca3d350d-13a5-5fb6-9b17-03d9d6f95b9e",
+        "dd6a1499-a06f-553e-8900-f4de8d6a23d4",
+        "4da893fa-4a41-52d7-ba08-a3bc63ccd779",
+        "70c4229f-150d-5cb2-8cfa-dc290096e3f3",
+        "4659933b-fdfb-5256-8854-f8650f0f1bff",
+        "d7f73a7a-335f-58d9-ba46-713541f44131"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.9197207891481876,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.5040528000099584,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q039",
+      "retrieved_ids": [
+        "750d93af-8bec-53c0-a064-c2d6618f02ac",
+        "815dead3-d050-5d5b-a7e2-c5f5ad2a5408",
+        "d7f73a7a-335f-58d9-ba46-713541f44131",
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7",
+        "e51e6912-8f34-5311-8ef0-d291ae3bf7b7",
+        "70c4229f-150d-5cb2-8cfa-dc290096e3f3",
+        "ca3d350d-13a5-5fb6-9b17-03d9d6f95b9e"
+      ],
+      "precision": 0.42857142857142855,
+      "recall": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6797310500037655,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.458885799976997,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        },
+        "fusion": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q040",
+      "retrieved_ids": [
+        "70c4229f-150d-5cb2-8cfa-dc290096e3f3",
+        "ca3d350d-13a5-5fb6-9b17-03d9d6f95b9e",
+        "d7f73a7a-335f-58d9-ba46-713541f44131",
+        "3b66a3cb-1c17-5dfd-9e4e-740d9b1ecb92",
+        "750d93af-8bec-53c0-a064-c2d6618f02ac",
+        "608eb757-6681-5ad3-8acb-41d6132becf5",
+        "d1c8fb9e-8118-523c-8309-2865a00b44e7"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.8772153153380493,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.5220794000197202,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q041",
+      "retrieved_ids": [
+        "750d93af-8bec-53c0-a064-c2d6618f02ac",
+        "608eb757-6681-5ad3-8acb-41d6132becf5",
+        "d7f73a7a-335f-58d9-ba46-713541f44131",
+        "0d776755-81a5-50e3-9513-1d24582ce2cb",
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7",
+        "ca3d350d-13a5-5fb6-9b17-03d9d6f95b9e",
+        "d1c8fb9e-8118-523c-8309-2865a00b44e7"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.442501000012271,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q042",
+      "retrieved_ids": [
+        "750d93af-8bec-53c0-a064-c2d6618f02ac",
+        "608eb757-6681-5ad3-8acb-41d6132becf5",
+        "e1078c4b-7db5-526e-b4e2-b184186d29aa",
+        "70c4229f-150d-5cb2-8cfa-dc290096e3f3",
+        "ca3d350d-13a5-5fb6-9b17-03d9d6f95b9e",
+        "2b3aa740-5a01-5363-a84e-3c89bbae57a9",
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 0.25,
+      "ndcg": 0.48247555939075504,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4791841999976896,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q043",
+      "retrieved_ids": [
+        "750d93af-8bec-53c0-a064-c2d6618f02ac",
+        "d7f73a7a-335f-58d9-ba46-713541f44131",
+        "d1c8fb9e-8118-523c-8309-2865a00b44e7",
+        "70c4229f-150d-5cb2-8cfa-dc290096e3f3",
+        "3b66a3cb-1c17-5dfd-9e4e-740d9b1ecb92",
+        "ca3d350d-13a5-5fb6-9b17-03d9d6f95b9e",
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7"
+      ],
+      "precision": 0.42857142857142855,
+      "recall": 1.0,
+      "mrr": 0.25,
+      "ndcg": 0.5400753810454857,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4618994999909773,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q044",
+      "retrieved_ids": [
+        "7ef44268-a255-5c7b-9e08-7cdbc8f969c7",
+        "4659933b-fdfb-5256-8854-f8650f0f1bff",
+        "6fa50d5b-2197-5980-ab87-c6a0a4a602fa",
+        "4da893fa-4a41-52d7-ba08-a3bc63ccd779",
+        "d1a86f40-d685-5326-9657-8c878b5f2dcf",
+        "bed2bc71-8c4f-5f92-9fde-3e9750bca4c5",
+        "5c0be1ff-1d04-5431-9bec-3f9b354d02ae"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 0.7039180890341347,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4629571000114083,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        },
+        "reranker": {
+          "precision": 0.14285714285714285,
+          "recall": 0.3333333333333333
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "789a3da6-cc94-5af7-8292-de81b99b030d"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q045",
+      "retrieved_ids": [
+        "789a3da6-cc94-5af7-8292-de81b99b030d",
+        "6fa50d5b-2197-5980-ab87-c6a0a4a602fa",
+        "7ef44268-a255-5c7b-9e08-7cdbc8f969c7",
+        "4da893fa-4a41-52d7-ba08-a3bc63ccd779",
+        "4659933b-fdfb-5256-8854-f8650f0f1bff",
+        "6061a90a-7217-5789-ba90-03f91e15f8dd",
+        "ad9659ea-0c9a-5b64-a0f0-c28d77831f91"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.432151100016199,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q046",
+      "retrieved_ids": [
+        "6fa50d5b-2197-5980-ab87-c6a0a4a602fa",
+        "7ef44268-a255-5c7b-9e08-7cdbc8f969c7",
+        "4659933b-fdfb-5256-8854-f8650f0f1bff",
+        "5c0be1ff-1d04-5431-9bec-3f9b354d02ae",
+        "e425e0cf-d1e6-52ca-b69d-34547bf2bf22",
+        "4da893fa-4a41-52d7-ba08-a3bc63ccd779",
+        "7b0d4648-9e3d-54ad-b6f9-99ed82224a94"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4895746000111103,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q047",
+      "retrieved_ids": [
+        "7ef44268-a255-5c7b-9e08-7cdbc8f969c7",
+        "6fa50d5b-2197-5980-ab87-c6a0a4a602fa",
+        "e425e0cf-d1e6-52ca-b69d-34547bf2bf22",
+        "4da893fa-4a41-52d7-ba08-a3bc63ccd779",
+        "e1078c4b-7db5-526e-b4e2-b184186d29aa",
+        "ad9659ea-0c9a-5b64-a0f0-c28d77831f91",
+        "789a3da6-cc94-5af7-8292-de81b99b030d"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4851076999912038,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q048",
+      "retrieved_ids": [
+        "4659933b-fdfb-5256-8854-f8650f0f1bff",
+        "dd6a1499-a06f-553e-8900-f4de8d6a23d4",
+        "6fa50d5b-2197-5980-ab87-c6a0a4a602fa",
+        "789a3da6-cc94-5af7-8292-de81b99b030d",
+        "4da893fa-4a41-52d7-ba08-a3bc63ccd779",
+        "7ef44268-a255-5c7b-9e08-7cdbc8f969c7",
+        "7b0d4648-9e3d-54ad-b6f9-99ed82224a94"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4394573000026867,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q049",
+      "retrieved_ids": [
+        "5c0be1ff-1d04-5431-9bec-3f9b354d02ae",
+        "6fa50d5b-2197-5980-ab87-c6a0a4a602fa",
+        "7b0d4648-9e3d-54ad-b6f9-99ed82224a94",
+        "4659933b-fdfb-5256-8854-f8650f0f1bff",
+        "e425e0cf-d1e6-52ca-b69d-34547bf2bf22",
+        "9d8f84d1-589b-5462-941c-ad2d6b11c8b0",
+        "7ef44268-a255-5c7b-9e08-7cdbc8f969c7"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.5114530000137165,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q050",
+      "retrieved_ids": [
+        "4659933b-fdfb-5256-8854-f8650f0f1bff",
+        "6fa50d5b-2197-5980-ab87-c6a0a4a602fa",
+        "7ef44268-a255-5c7b-9e08-7cdbc8f969c7",
+        "4da893fa-4a41-52d7-ba08-a3bc63ccd779",
+        "dd6a1499-a06f-553e-8900-f4de8d6a23d4",
+        "5c0be1ff-1d04-5431-9bec-3f9b354d02ae",
+        "9d8f84d1-589b-5462-941c-ad2d6b11c8b0"
+      ],
+      "precision": 0.42857142857142855,
+      "recall": 1.0,
+      "mrr": 0.25,
+      "ndcg": 0.5400753810454857,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4522560999612324,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        },
+        "fusion": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q051",
+      "retrieved_ids": [
+        "4659933b-fdfb-5256-8854-f8650f0f1bff",
+        "4da893fa-4a41-52d7-ba08-a3bc63ccd779",
+        "ad9659ea-0c9a-5b64-a0f0-c28d77831f91",
+        "7ef44268-a255-5c7b-9e08-7cdbc8f969c7",
+        "6fa50d5b-2197-5980-ab87-c6a0a4a602fa",
+        "bed2bc71-8c4f-5f92-9fde-3e9750bca4c5",
+        "dd6a1499-a06f-553e-8900-f4de8d6a23d4"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 0.6666666666666666,
+      "mrr": 0.3333333333333333,
+      "ndcg": 0.40179981797758046,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4621804000344127,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.14285714285714285,
+          "recall": 0.3333333333333333
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "6061a90a-7217-5789-ba90-03f91e15f8dd"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q052",
+      "retrieved_ids": [
+        "bed2bc71-8c4f-5f92-9fde-3e9750bca4c5",
+        "fc8a496f-a4ee-5bdb-9d52-20b44fde4d13",
+        "4da893fa-4a41-52d7-ba08-a3bc63ccd779",
+        "ad9659ea-0c9a-5b64-a0f0-c28d77831f91",
+        "815dead3-d050-5d5b-a7e2-c5f5ad2a5408",
+        "750d93af-8bec-53c0-a064-c2d6618f02ac",
+        "608eb757-6681-5ad3-8acb-41d6132becf5"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.9197207891481876,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4559521999908611,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q053",
+      "retrieved_ids": [
+        "750d93af-8bec-53c0-a064-c2d6618f02ac",
+        "4da893fa-4a41-52d7-ba08-a3bc63ccd779",
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7",
+        "ca3d350d-13a5-5fb6-9b17-03d9d6f95b9e",
+        "d1c8fb9e-8118-523c-8309-2865a00b44e7",
+        "6fa50d5b-2197-5980-ab87-c6a0a4a602fa",
+        "08aabb25-2107-519f-9c40-beb691eff854"
+      ],
+      "precision": 0.14285714285714285,
+      "recall": 0.5,
+      "mrr": 0.5,
+      "ndcg": 0.38685280723454163,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.504010999982711,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        },
+        "reranker": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        },
+        "fusion": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "3b66a3cb-1c17-5dfd-9e4e-740d9b1ecb92"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q054",
+      "retrieved_ids": [
+        "ad9659ea-0c9a-5b64-a0f0-c28d77831f91",
+        "9d8f84d1-589b-5462-941c-ad2d6b11c8b0",
+        "4da893fa-4a41-52d7-ba08-a3bc63ccd779",
+        "815dead3-d050-5d5b-a7e2-c5f5ad2a5408",
+        "bed2bc71-8c4f-5f92-9fde-3e9750bca4c5",
+        "7b0d4648-9e3d-54ad-b6f9-99ed82224a94",
+        "fc8a496f-a4ee-5bdb-9d52-20b44fde4d13"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6934264036172708,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.5319171999581158,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q055",
+      "retrieved_ids": [
+        "ad9659ea-0c9a-5b64-a0f0-c28d77831f91",
+        "7b0d4648-9e3d-54ad-b6f9-99ed82224a94",
+        "4da893fa-4a41-52d7-ba08-a3bc63ccd779",
+        "e425e0cf-d1e6-52ca-b69d-34547bf2bf22",
+        "9d8f84d1-589b-5462-941c-ad2d6b11c8b0",
+        "dd6a1499-a06f-553e-8900-f4de8d6a23d4",
+        "08aabb25-2107-519f-9c40-beb691eff854"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6509209298071326,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4460380999953486,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q056",
+      "retrieved_ids": [
+        "fc8a496f-a4ee-5bdb-9d52-20b44fde4d13",
+        "e425e0cf-d1e6-52ca-b69d-34547bf2bf22",
+        "bed2bc71-8c4f-5f92-9fde-3e9750bca4c5",
+        "ad9659ea-0c9a-5b64-a0f0-c28d77831f91",
+        "4da893fa-4a41-52d7-ba08-a3bc63ccd779",
+        "08aabb25-2107-519f-9c40-beb691eff854",
+        "7b0d4648-9e3d-54ad-b6f9-99ed82224a94"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 0.6666666666666666,
+      "mrr": 0.3333333333333333,
+      "ndcg": 0.41618115554873086,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4805388000095263,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "6061a90a-7217-5789-ba90-03f91e15f8dd"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q057",
+      "retrieved_ids": [
+        "fc8a496f-a4ee-5bdb-9d52-20b44fde4d13",
+        "bed2bc71-8c4f-5f92-9fde-3e9750bca4c5",
+        "ad9659ea-0c9a-5b64-a0f0-c28d77831f91",
+        "4da893fa-4a41-52d7-ba08-a3bc63ccd779",
+        "e425e0cf-d1e6-52ca-b69d-34547bf2bf22",
+        "dd6a1499-a06f-553e-8900-f4de8d6a23d4",
+        "e1078c4b-7db5-526e-b4e2-b184186d29aa"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6509209298071326,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.465032499982044,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q058",
+      "retrieved_ids": [
+        "70c4229f-150d-5cb2-8cfa-dc290096e3f3",
+        "ca3d350d-13a5-5fb6-9b17-03d9d6f95b9e",
+        "6061a90a-7217-5789-ba90-03f91e15f8dd",
+        "3b66a3cb-1c17-5dfd-9e4e-740d9b1ecb92",
+        "ad9659ea-0c9a-5b64-a0f0-c28d77831f91",
+        "815dead3-d050-5d5b-a7e2-c5f5ad2a5408",
+        "4da893fa-4a41-52d7-ba08-a3bc63ccd779"
+      ],
+      "precision": 0.42857142857142855,
+      "recall": 0.75,
+      "mrr": 0.3333333333333333,
+      "ndcg": 0.4763363265545566,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.518008999992162,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.14285714285714285,
+          "recall": 0.25
+        },
+        "reranker": {
+          "precision": 0.5714285714285714,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.42857142857142855,
+          "recall": 0.75
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "bed2bc71-8c4f-5f92-9fde-3e9750bca4c5"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q059",
+      "retrieved_ids": [
+        "4da893fa-4a41-52d7-ba08-a3bc63ccd779",
+        "4659933b-fdfb-5256-8854-f8650f0f1bff",
+        "6fa50d5b-2197-5980-ab87-c6a0a4a602fa",
+        "7ef44268-a255-5c7b-9e08-7cdbc8f969c7",
+        "ad9659ea-0c9a-5b64-a0f0-c28d77831f91",
+        "7b0d4648-9e3d-54ad-b6f9-99ed82224a94",
+        "dd6a1499-a06f-553e-8900-f4de8d6a23d4"
+      ],
+      "precision": 0.14285714285714285,
+      "recall": 0.3333333333333333,
+      "mrr": 0.2,
+      "ndcg": 0.18154179253735267,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4805777999572456,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.14285714285714285,
+          "recall": 0.3333333333333333
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        },
+        "fusion": {
+          "precision": 0.14285714285714285,
+          "recall": 0.3333333333333333
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "6061a90a-7217-5789-ba90-03f91e15f8dd",
+        "bed2bc71-8c4f-5f92-9fde-3e9750bca4c5"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q060",
+      "retrieved_ids": [
+        "6061a90a-7217-5789-ba90-03f91e15f8dd",
+        "ad9659ea-0c9a-5b64-a0f0-c28d77831f91",
+        "bed2bc71-8c4f-5f92-9fde-3e9750bca4c5",
+        "789a3da6-cc94-5af7-8292-de81b99b030d",
+        "08aabb25-2107-519f-9c40-beb691eff854",
+        "4da893fa-4a41-52d7-ba08-a3bc63ccd779",
+        "6fa50d5b-2197-5980-ab87-c6a0a4a602fa"
+      ],
+      "precision": 0.42857142857142855,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4281770999659784,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q061",
+      "retrieved_ids": [
+        "bed2bc71-8c4f-5f92-9fde-3e9750bca4c5",
+        "ad9659ea-0c9a-5b64-a0f0-c28d77831f91",
+        "750d93af-8bec-53c0-a064-c2d6618f02ac",
+        "fc8a496f-a4ee-5bdb-9d52-20b44fde4d13",
+        "4da893fa-4a41-52d7-ba08-a3bc63ccd779",
+        "dd6a1499-a06f-553e-8900-f4de8d6a23d4",
+        "e425e0cf-d1e6-52ca-b69d-34547bf2bf22"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4886843000422232,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q062",
+      "retrieved_ids": [
+        "6fa50d5b-2197-5980-ab87-c6a0a4a602fa",
+        "4659933b-fdfb-5256-8854-f8650f0f1bff",
+        "7ef44268-a255-5c7b-9e08-7cdbc8f969c7",
+        "4da893fa-4a41-52d7-ba08-a3bc63ccd779",
+        "ad9659ea-0c9a-5b64-a0f0-c28d77831f91",
+        "5c0be1ff-1d04-5431-9bec-3f9b354d02ae",
+        "dd6a1499-a06f-553e-8900-f4de8d6a23d4"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 0.6666666666666666,
+      "mrr": 0.2,
+      "ndcg": 0.3379680345449381,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.3621913000242785,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        },
+        "reranker": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "9d8f84d1-589b-5462-941c-ad2d6b11c8b0"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q063",
+      "retrieved_ids": [
+        "e1078c4b-7db5-526e-b4e2-b184186d29aa",
+        "e425e0cf-d1e6-52ca-b69d-34547bf2bf22",
+        "ad9659ea-0c9a-5b64-a0f0-c28d77831f91",
+        "bed2bc71-8c4f-5f92-9fde-3e9750bca4c5",
+        "fc8a496f-a4ee-5bdb-9d52-20b44fde4d13",
+        "7ef44268-a255-5c7b-9e08-7cdbc8f969c7",
+        "dd6a1499-a06f-553e-8900-f4de8d6a23d4"
+      ],
+      "precision": 0.42857142857142855,
+      "recall": 0.75,
+      "mrr": 1.0,
+      "ndcg": 0.8318724637288826,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4536730999825522,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.42857142857142855,
+          "recall": 0.75
+        },
+        "reranker": {
+          "precision": 0.42857142857142855,
+          "recall": 0.75
+        },
+        "fusion": {
+          "precision": 0.42857142857142855,
+          "recall": 0.75
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "6061a90a-7217-5789-ba90-03f91e15f8dd"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q064",
+      "retrieved_ids": [
+        "dd6a1499-a06f-553e-8900-f4de8d6a23d4",
+        "4659933b-fdfb-5256-8854-f8650f0f1bff",
+        "ad66800f-b0f6-5ae5-9fff-43356c048034",
+        "3f865bf8-657e-5015-8e42-df1fbdf96695",
+        "4da893fa-4a41-52d7-ba08-a3bc63ccd779",
+        "6fa50d5b-2197-5980-ab87-c6a0a4a602fa",
+        "7b0d4648-9e3d-54ad-b6f9-99ed82224a94"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 0.7653606369886217,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4780516999890096,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "815dead3-d050-5d5b-a7e2-c5f5ad2a5408"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q065",
+      "retrieved_ids": [
+        "dd6a1499-a06f-553e-8900-f4de8d6a23d4",
+        "815dead3-d050-5d5b-a7e2-c5f5ad2a5408",
+        "ad66800f-b0f6-5ae5-9fff-43356c048034",
+        "4659933b-fdfb-5256-8854-f8650f0f1bff",
+        "7b0d4648-9e3d-54ad-b6f9-99ed82224a94",
+        "9d8f84d1-589b-5462-941c-ad2d6b11c8b0",
+        "08aabb25-2107-519f-9c40-beb691eff854"
+      ],
+      "precision": 0.14285714285714285,
+      "recall": 0.5,
+      "mrr": 1.0,
+      "ndcg": 0.6131471927654584,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.463036299974192,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "4da893fa-4a41-52d7-ba08-a3bc63ccd779"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q066",
+      "retrieved_ids": [
+        "5c0be1ff-1d04-5431-9bec-3f9b354d02ae",
+        "7b0d4648-9e3d-54ad-b6f9-99ed82224a94",
+        "6fa50d5b-2197-5980-ab87-c6a0a4a602fa",
+        "4659933b-fdfb-5256-8854-f8650f0f1bff",
+        "4da893fa-4a41-52d7-ba08-a3bc63ccd779",
+        "ad9659ea-0c9a-5b64-a0f0-c28d77831f91",
+        "9d8f84d1-589b-5462-941c-ad2d6b11c8b0"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 0.6666666666666666,
+      "mrr": 0.5,
+      "ndcg": 0.4632423659320675,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4747198999975808,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "e425e0cf-d1e6-52ca-b69d-34547bf2bf22"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q067",
+      "retrieved_ids": [
+        "3f865bf8-657e-5015-8e42-df1fbdf96695",
+        "ad66800f-b0f6-5ae5-9fff-43356c048034",
+        "61cc5826-7178-536e-8572-22c5712233a8",
+        "e425e0cf-d1e6-52ca-b69d-34547bf2bf22",
+        "dd6a1499-a06f-553e-8900-f4de8d6a23d4",
+        "750d93af-8bec-53c0-a064-c2d6618f02ac",
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7"
+      ],
+      "precision": 0.42857142857142855,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.9469024295259745,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4083604000043124,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        },
+        "fusion": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q068",
+      "retrieved_ids": [
+        "3f865bf8-657e-5015-8e42-df1fbdf96695",
+        "61cc5826-7178-536e-8572-22c5712233a8",
+        "ad66800f-b0f6-5ae5-9fff-43356c048034",
+        "dd6a1499-a06f-553e-8900-f4de8d6a23d4",
+        "3b66a3cb-1c17-5dfd-9e4e-740d9b1ecb92",
+        "789a3da6-cc94-5af7-8292-de81b99b030d",
+        "e425e0cf-d1e6-52ca-b69d-34547bf2bf22"
+      ],
+      "precision": 0.42857142857142855,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.5028424000483938,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q069",
+      "retrieved_ids": [
+        "ad66800f-b0f6-5ae5-9fff-43356c048034",
+        "3f865bf8-657e-5015-8e42-df1fbdf96695",
+        "61cc5826-7178-536e-8572-22c5712233a8",
+        "dd6a1499-a06f-553e-8900-f4de8d6a23d4",
+        "e425e0cf-d1e6-52ca-b69d-34547bf2bf22",
+        "300d963c-789b-5973-bdcf-035cdf8fee98",
+        "7b0d4648-9e3d-54ad-b6f9-99ed82224a94"
+      ],
+      "precision": 0.42857142857142855,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.8072467605676945,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.433802800020203,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.14285714285714285,
+          "recall": 0.3333333333333333
+        },
+        "fusion": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q070",
+      "retrieved_ids": [
+        "793563a9-5126-5dc4-9b50-d73cc3e24a75",
+        "b3e36286-0cce-5b81-9396-a00196183e5d",
+        "49189d61-3d21-5b1e-8862-7414ec1793c8",
+        "b47e6940-9612-5931-8e2a-f22cdc5c0e98",
+        "d7829299-bde5-5c34-b0cf-b9b000188f7b",
+        "3b66a3cb-1c17-5dfd-9e4e-740d9b1ecb92",
+        "61cc5826-7178-536e-8572-22c5712233a8"
+      ],
+      "precision": 0.42857142857142855,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4786318000406027,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q071",
+      "retrieved_ids": [
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7",
+        "750d93af-8bec-53c0-a064-c2d6618f02ac",
+        "4edafa53-beea-5dcf-aed1-c7b46ca455f2",
+        "d1c8fb9e-8118-523c-8309-2865a00b44e7",
+        "d7f73a7a-335f-58d9-ba46-713541f44131",
+        "0d776755-81a5-50e3-9513-1d24582ce2cb",
+        "587108c3-08b6-5459-904d-9618d6d3bc3e"
+      ],
+      "precision": 0.14285714285714285,
+      "recall": 0.3333333333333333,
+      "mrr": 1.0,
+      "ndcg": 0.46927872602275644,
+      "hit_rate": 1,
+      "candidate_recall": 0.6666666666666666,
+      "latency": 1.3431353999767452,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        },
+        "reranker": {
+          "precision": 0.14285714285714285,
+          "recall": 0.3333333333333333
+        },
+        "fusion": {
+          "precision": 0.14285714285714285,
+          "recall": 0.3333333333333333
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "d1a86f40-d685-5326-9657-8c878b5f2dcf"
+      ],
+      "relevant_missing_from_candidates": [
+        "3b66a3cb-1c17-5dfd-9e4e-740d9b1ecb92"
+      ]
+    },
+    {
+      "query_id": "Q072",
+      "retrieved_ids": [
+        "4edafa53-beea-5dcf-aed1-c7b46ca455f2",
+        "d1c8fb9e-8118-523c-8309-2865a00b44e7",
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7",
+        "0d776755-81a5-50e3-9513-1d24582ce2cb",
+        "300d963c-789b-5973-bdcf-035cdf8fee98",
+        "5730fcb7-b5e2-5556-8476-2877a35cdf85",
+        "d1a86f40-d685-5326-9657-8c878b5f2dcf"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 0.6257049680303419,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4715076999855228,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.14285714285714285,
+          "recall": 0.3333333333333333
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "587108c3-08b6-5459-904d-9618d6d3bc3e"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q073",
+      "retrieved_ids": [
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7",
+        "750d93af-8bec-53c0-a064-c2d6618f02ac",
+        "0d776755-81a5-50e3-9513-1d24582ce2cb",
+        "d7f73a7a-335f-58d9-ba46-713541f44131",
+        "d1c8fb9e-8118-523c-8309-2865a00b44e7",
+        "608eb757-6681-5ad3-8acb-41d6132becf5",
+        "587108c3-08b6-5459-904d-9618d6d3bc3e"
+      ],
+      "precision": 0.14285714285714285,
+      "recall": 0.5,
+      "mrr": 1.0,
+      "ndcg": 0.6131471927654584,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4209020999842323,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        },
+        "fusion": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "e51e6912-8f34-5311-8ef0-d291ae3bf7b7"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q074",
+      "retrieved_ids": [
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7",
+        "750d93af-8bec-53c0-a064-c2d6618f02ac",
+        "0d776755-81a5-50e3-9513-1d24582ce2cb",
+        "d1c8fb9e-8118-523c-8309-2865a00b44e7",
+        "d7f73a7a-335f-58d9-ba46-713541f44131",
+        "4edafa53-beea-5dcf-aed1-c7b46ca455f2",
+        "e51e6912-8f34-5311-8ef0-d291ae3bf7b7"
+      ],
+      "precision": 0.14285714285714285,
+      "recall": 0.3333333333333333,
+      "mrr": 1.0,
+      "ndcg": 0.46927872602275644,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.2833485000301152,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.14285714285714285,
+          "recall": 0.3333333333333333
+        },
+        "reranker": {
+          "precision": 0.14285714285714285,
+          "recall": 0.3333333333333333
+        },
+        "fusion": {
+          "precision": 0.14285714285714285,
+          "recall": 0.3333333333333333
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "2b3aa740-5a01-5363-a84e-3c89bbae57a9",
+        "3b66a3cb-1c17-5dfd-9e4e-740d9b1ecb92"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q075",
+      "retrieved_ids": [
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7",
+        "bd69d171-80af-5dab-bd4a-b7912d9e59e5",
+        "d1c8fb9e-8118-523c-8309-2865a00b44e7",
+        "750d93af-8bec-53c0-a064-c2d6618f02ac",
+        "0d776755-81a5-50e3-9513-1d24582ce2cb",
+        "4edafa53-beea-5dcf-aed1-c7b46ca455f2",
+        "d7f73a7a-335f-58d9-ba46-713541f44131"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4144687000080012,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q076",
+      "retrieved_ids": [
+        "4edafa53-beea-5dcf-aed1-c7b46ca455f2",
+        "0d776755-81a5-50e3-9513-1d24582ce2cb",
+        "d1c8fb9e-8118-523c-8309-2865a00b44e7",
+        "fa6f5069-b827-5b04-9ce3-a28dacc4221d",
+        "5730fcb7-b5e2-5556-8476-2877a35cdf85",
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7",
+        "9fea2d04-727d-54ba-bc33-c49df7c85e00"
+      ],
+      "precision": 0.14285714285714285,
+      "recall": 0.5,
+      "mrr": 1.0,
+      "ndcg": 0.6131471927654584,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.3571231000241823,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "587108c3-08b6-5459-904d-9618d6d3bc3e"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q077",
+      "retrieved_ids": [
+        "fa6f5069-b827-5b04-9ce3-a28dacc4221d",
+        "0d776755-81a5-50e3-9513-1d24582ce2cb",
+        "587108c3-08b6-5459-904d-9618d6d3bc3e",
+        "9fea2d04-727d-54ba-bc33-c49df7c85e00",
+        "a25a9983-5921-561d-86fc-9f7a8ac19094",
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7",
+        "4edafa53-beea-5dcf-aed1-c7b46ca455f2"
+      ],
+      "precision": 0.5714285714285714,
+      "recall": 0.8,
+      "mrr": 1.0,
+      "ndcg": 0.8687949224876582,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4211206000181846,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.5714285714285714,
+          "recall": 0.8
+        },
+        "reranker": {
+          "precision": 0.5714285714285714,
+          "recall": 0.8
+        },
+        "fusion": {
+          "precision": 0.5714285714285714,
+          "recall": 0.8
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "d7f73a7a-335f-58d9-ba46-713541f44131"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q078",
+      "retrieved_ids": [
+        "9fea2d04-727d-54ba-bc33-c49df7c85e00",
+        "4edafa53-beea-5dcf-aed1-c7b46ca455f2",
+        "0d776755-81a5-50e3-9513-1d24582ce2cb",
+        "300d963c-789b-5973-bdcf-035cdf8fee98",
+        "fa6f5069-b827-5b04-9ce3-a28dacc4221d",
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7",
+        "5730fcb7-b5e2-5556-8476-2877a35cdf85"
+      ],
+      "precision": 0.14285714285714285,
+      "recall": 0.5,
+      "mrr": 1.0,
+      "ndcg": 0.6131471927654584,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4342095000320114,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        },
+        "reranker": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        },
+        "fusion": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "e44d895a-ac99-5683-a20e-9b34e50b08c4"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q079",
+      "retrieved_ids": [
+        "e44d895a-ac99-5683-a20e-9b34e50b08c4",
+        "0d776755-81a5-50e3-9513-1d24582ce2cb",
+        "e2023ef8-4b15-5d3b-8bb5-b76b9681cf21",
+        "5730fcb7-b5e2-5556-8476-2877a35cdf85",
+        "bd69d171-80af-5dab-bd4a-b7912d9e59e5",
+        "9fea2d04-727d-54ba-bc33-c49df7c85e00",
+        "300d963c-789b-5973-bdcf-035cdf8fee98"
+      ],
+      "precision": 0.14285714285714285,
+      "recall": 0.5,
+      "mrr": 1.0,
+      "ndcg": 0.6131471927654584,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4114885000162758,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "608eb757-6681-5ad3-8acb-41d6132becf5"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q080",
+      "retrieved_ids": [
+        "0d776755-81a5-50e3-9513-1d24582ce2cb",
+        "9fea2d04-727d-54ba-bc33-c49df7c85e00",
+        "e44d895a-ac99-5683-a20e-9b34e50b08c4",
+        "d1c8fb9e-8118-523c-8309-2865a00b44e7",
+        "300d963c-789b-5973-bdcf-035cdf8fee98",
+        "4edafa53-beea-5dcf-aed1-c7b46ca455f2",
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6934264036172708,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.365523399959784,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        },
+        "reranker": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q081",
+      "retrieved_ids": [
+        "70c4229f-150d-5cb2-8cfa-dc290096e3f3",
+        "ca3d350d-13a5-5fb6-9b17-03d9d6f95b9e",
+        "608eb757-6681-5ad3-8acb-41d6132becf5",
+        "815dead3-d050-5d5b-a7e2-c5f5ad2a5408",
+        "d7f73a7a-335f-58d9-ba46-713541f44131",
+        "750d93af-8bec-53c0-a064-c2d6618f02ac",
+        "0d776755-81a5-50e3-9513-1d24582ce2cb"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.9197207891481876,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4348724999581464,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q082",
+      "retrieved_ids": [
+        "750d93af-8bec-53c0-a064-c2d6618f02ac",
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7",
+        "4edafa53-beea-5dcf-aed1-c7b46ca455f2",
+        "d1c8fb9e-8118-523c-8309-2865a00b44e7",
+        "ca3d350d-13a5-5fb6-9b17-03d9d6f95b9e",
+        "d7f73a7a-335f-58d9-ba46-713541f44131",
+        "0d776755-81a5-50e3-9513-1d24582ce2cb"
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "ndcg": 0.0,
+      "hit_rate": 0,
+      "candidate_recall": 0.6666666666666666,
+      "latency": 1.3502224999829195,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        },
+        "fusion": {
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "608eb757-6681-5ad3-8acb-41d6132becf5",
+        "70c4229f-150d-5cb2-8cfa-dc290096e3f3"
+      ],
+      "relevant_missing_from_candidates": [
+        "2b3aa740-5a01-5363-a84e-3c89bbae57a9"
+      ]
+    },
+    {
+      "query_id": "Q083",
+      "retrieved_ids": [
+        "750d93af-8bec-53c0-a064-c2d6618f02ac",
+        "608eb757-6681-5ad3-8acb-41d6132becf5",
+        "0d776755-81a5-50e3-9513-1d24582ce2cb",
+        "d7f73a7a-335f-58d9-ba46-713541f44131",
+        "9fea2d04-727d-54ba-bc33-c49df7c85e00",
+        "ca3d350d-13a5-5fb6-9b17-03d9d6f95b9e",
+        "300d963c-789b-5973-bdcf-035cdf8fee98"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.3148972999770194,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q084",
+      "retrieved_ids": [
+        "750d93af-8bec-53c0-a064-c2d6618f02ac",
+        "608eb757-6681-5ad3-8acb-41d6132becf5",
+        "0d776755-81a5-50e3-9513-1d24582ce2cb",
+        "d7f73a7a-335f-58d9-ba46-713541f44131",
+        "ca3d350d-13a5-5fb6-9b17-03d9d6f95b9e",
+        "e44d895a-ac99-5683-a20e-9b34e50b08c4",
+        "300d963c-789b-5973-bdcf-035cdf8fee98"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 0.6364391809889587,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4835186999989673,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        },
+        "reranker": {
+          "precision": 0.14285714285714285,
+          "recall": 0.3333333333333333
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "4af84b31-b899-5b67-b88b-9b900c0b3d0d"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q085",
+      "retrieved_ids": [
+        "750d93af-8bec-53c0-a064-c2d6618f02ac",
+        "0d776755-81a5-50e3-9513-1d24582ce2cb",
+        "d7f73a7a-335f-58d9-ba46-713541f44131",
+        "d1c8fb9e-8118-523c-8309-2865a00b44e7",
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7",
+        "9fea2d04-727d-54ba-bc33-c49df7c85e00",
+        "815dead3-d050-5d5b-a7e2-c5f5ad2a5408"
+      ],
+      "precision": 0.14285714285714285,
+      "recall": 0.3333333333333333,
+      "mrr": 0.14285714285714285,
+      "ndcg": 0.15642624200758548,
+      "hit_rate": 1,
+      "candidate_recall": 0.3333333333333333,
+      "latency": 1.3671880000038072,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "reranker": {
+          "precision": 0.14285714285714285,
+          "recall": 0.3333333333333333
+        },
+        "fusion": {
+          "precision": 0.14285714285714285,
+          "recall": 0.3333333333333333
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": [
+        "4af84b31-b899-5b67-b88b-9b900c0b3d0d",
+        "70c4229f-150d-5cb2-8cfa-dc290096e3f3"
+      ]
+    },
+    {
+      "query_id": "Q086",
+      "retrieved_ids": [
+        "815dead3-d050-5d5b-a7e2-c5f5ad2a5408",
+        "4da893fa-4a41-52d7-ba08-a3bc63ccd779",
+        "dd6a1499-a06f-553e-8900-f4de8d6a23d4",
+        "750d93af-8bec-53c0-a064-c2d6618f02ac",
+        "70c4229f-150d-5cb2-8cfa-dc290096e3f3",
+        "ad9659ea-0c9a-5b64-a0f0-c28d77831f91",
+        "4659933b-fdfb-5256-8854-f8650f0f1bff"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.9197207891481876,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4871945999911986,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q087",
+      "retrieved_ids": [
+        "6fa50d5b-2197-5980-ab87-c6a0a4a602fa",
+        "4659933b-fdfb-5256-8854-f8650f0f1bff",
+        "7ef44268-a255-5c7b-9e08-7cdbc8f969c7",
+        "789a3da6-cc94-5af7-8292-de81b99b030d",
+        "4da893fa-4a41-52d7-ba08-a3bc63ccd779",
+        "5c0be1ff-1d04-5431-9bec-3f9b354d02ae",
+        "baa698cb-c524-51ff-868b-cfc749737107"
+      ],
+      "precision": 0.42857142857142855,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.9060254355346823,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4064303999766707,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q088",
+      "retrieved_ids": [
+        "4659933b-fdfb-5256-8854-f8650f0f1bff",
+        "7ef44268-a255-5c7b-9e08-7cdbc8f969c7",
+        "6fa50d5b-2197-5980-ab87-c6a0a4a602fa",
+        "4da893fa-4a41-52d7-ba08-a3bc63ccd779",
+        "5c0be1ff-1d04-5431-9bec-3f9b354d02ae",
+        "dd6a1499-a06f-553e-8900-f4de8d6a23d4",
+        "789a3da6-cc94-5af7-8292-de81b99b030d"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6934264036172708,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.3919476000010036,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q089",
+      "retrieved_ids": [
+        "4659933b-fdfb-5256-8854-f8650f0f1bff",
+        "4da893fa-4a41-52d7-ba08-a3bc63ccd779",
+        "6fa50d5b-2197-5980-ab87-c6a0a4a602fa",
+        "dd6a1499-a06f-553e-8900-f4de8d6a23d4",
+        "7ef44268-a255-5c7b-9e08-7cdbc8f969c7",
+        "7b0d4648-9e3d-54ad-b6f9-99ed82224a94",
+        "5c0be1ff-1d04-5431-9bec-3f9b354d02ae"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.8772153153380493,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.417509799997788,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q090",
+      "retrieved_ids": [
+        "4659933b-fdfb-5256-8854-f8650f0f1bff",
+        "4da893fa-4a41-52d7-ba08-a3bc63ccd779",
+        "dd6a1499-a06f-553e-8900-f4de8d6a23d4",
+        "6fa50d5b-2197-5980-ab87-c6a0a4a602fa",
+        "7ef44268-a255-5c7b-9e08-7cdbc8f969c7",
+        "7b0d4648-9e3d-54ad-b6f9-99ed82224a94",
+        "5c0be1ff-1d04-5431-9bec-3f9b354d02ae"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 0.6666666666666666,
+      "mrr": 0.5,
+      "ndcg": 0.5307212739772434,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4265665999846533,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "9d8f84d1-589b-5462-941c-ad2d6b11c8b0"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q091",
+      "retrieved_ids": [
+        "4da893fa-4a41-52d7-ba08-a3bc63ccd779",
+        "ad9659ea-0c9a-5b64-a0f0-c28d77831f91",
+        "08aabb25-2107-519f-9c40-beb691eff854",
+        "bed2bc71-8c4f-5f92-9fde-3e9750bca4c5",
+        "6fa50d5b-2197-5980-ab87-c6a0a4a602fa",
+        "e425e0cf-d1e6-52ca-b69d-34547bf2bf22",
+        "4f6ffb8d-1632-547c-bebf-a2f0408bed78"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.8772153153380493,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4328016999643296,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q092",
+      "retrieved_ids": [
+        "750d93af-8bec-53c0-a064-c2d6618f02ac",
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7",
+        "d1c8fb9e-8118-523c-8309-2865a00b44e7",
+        "baa698cb-c524-51ff-868b-cfc749737107",
+        "2b3aa740-5a01-5363-a84e-3c89bbae57a9",
+        "300d963c-789b-5973-bdcf-035cdf8fee98",
+        "d1a86f40-d685-5326-9657-8c878b5f2dcf"
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "ndcg": 0.0,
+      "hit_rate": 0,
+      "candidate_recall": 0.5,
+      "latency": 1.462563599983696,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "reranker": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        },
+        "fusion": {
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "4da893fa-4a41-52d7-ba08-a3bc63ccd779"
+      ],
+      "relevant_missing_from_candidates": [
+        "3b66a3cb-1c17-5dfd-9e4e-740d9b1ecb92"
+      ]
+    },
+    {
+      "query_id": "Q093",
+      "retrieved_ids": [
+        "7b0d4648-9e3d-54ad-b6f9-99ed82224a94",
+        "dd6a1499-a06f-553e-8900-f4de8d6a23d4",
+        "9d8f84d1-589b-5462-941c-ad2d6b11c8b0",
+        "4da893fa-4a41-52d7-ba08-a3bc63ccd779",
+        "bed2bc71-8c4f-5f92-9fde-3e9750bca4c5",
+        "ad9659ea-0c9a-5b64-a0f0-c28d77831f91",
+        "fc8a496f-a4ee-5bdb-9d52-20b44fde4d13"
+      ],
+      "precision": 0.14285714285714285,
+      "recall": 0.5,
+      "mrr": 1.0,
+      "ndcg": 0.6131471927654584,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4227236000006087,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.14285714285714285,
+          "recall": 0.5
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "e425e0cf-d1e6-52ca-b69d-34547bf2bf22"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q094",
+      "retrieved_ids": [
+        "4da893fa-4a41-52d7-ba08-a3bc63ccd779",
+        "4659933b-fdfb-5256-8854-f8650f0f1bff",
+        "6fa50d5b-2197-5980-ab87-c6a0a4a602fa",
+        "dd6a1499-a06f-553e-8900-f4de8d6a23d4",
+        "7ef44268-a255-5c7b-9e08-7cdbc8f969c7",
+        "7b0d4648-9e3d-54ad-b6f9-99ed82224a94",
+        "789a3da6-cc94-5af7-8292-de81b99b030d"
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "ndcg": 0.0,
+      "hit_rate": 0,
+      "candidate_recall": 1.0,
+      "latency": 1.4776566000073217,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        },
+        "fusion": {
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "6061a90a-7217-5789-ba90-03f91e15f8dd",
+        "ad9659ea-0c9a-5b64-a0f0-c28d77831f91",
+        "bed2bc71-8c4f-5f92-9fde-3e9750bca4c5"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q095",
+      "retrieved_ids": [
+        "4f6ffb8d-1632-547c-bebf-a2f0408bed78",
+        "6061a90a-7217-5789-ba90-03f91e15f8dd",
+        "55b8db59-59ce-55f9-bdb0-0fb8b0792204",
+        "fdab8592-3b04-5ffa-b955-db207630017e",
+        "f85fd896-73d7-5be6-a716-31b8720afc9c",
+        "789a3da6-cc94-5af7-8292-de81b99b030d",
+        "0d5f3bd6-1004-54b9-85df-c9708e5ce9df"
+      ],
+      "precision": 0.14285714285714285,
+      "recall": 0.3333333333333333,
+      "mrr": 0.5,
+      "ndcg": 0.2960819109658652,
+      "hit_rate": 1,
+      "candidate_recall": 0.6666666666666666,
+      "latency": 1.3962292000069283,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.14285714285714285,
+          "recall": 0.3333333333333333
+        },
+        "reranker": {
+          "precision": 0.14285714285714285,
+          "recall": 0.3333333333333333
+        },
+        "fusion": {
+          "precision": 0.14285714285714285,
+          "recall": 0.3333333333333333
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "ad9659ea-0c9a-5b64-a0f0-c28d77831f91"
+      ],
+      "relevant_missing_from_candidates": [
+        "bed2bc71-8c4f-5f92-9fde-3e9750bca4c5"
+      ]
+    },
+    {
+      "query_id": "Q096",
+      "retrieved_ids": [
+        "750d93af-8bec-53c0-a064-c2d6618f02ac",
+        "ad9659ea-0c9a-5b64-a0f0-c28d77831f91",
+        "bed2bc71-8c4f-5f92-9fde-3e9750bca4c5",
+        "dd6a1499-a06f-553e-8900-f4de8d6a23d4",
+        "4da893fa-4a41-52d7-ba08-a3bc63ccd779",
+        "815dead3-d050-5d5b-a7e2-c5f5ad2a5408",
+        "9d8f84d1-589b-5462-941c-ad2d6b11c8b0"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6934264036172708,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4321155999787152,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q097",
+      "retrieved_ids": [
+        "dd6a1499-a06f-553e-8900-f4de8d6a23d4",
+        "4659933b-fdfb-5256-8854-f8650f0f1bff",
+        "4da893fa-4a41-52d7-ba08-a3bc63ccd779",
+        "7b0d4648-9e3d-54ad-b6f9-99ed82224a94",
+        "ad66800f-b0f6-5ae5-9fff-43356c048034",
+        "6fa50d5b-2197-5980-ab87-c6a0a4a602fa",
+        "e425e0cf-d1e6-52ca-b69d-34547bf2bf22"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 0.7653606369886217,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.3965587000129744,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "815dead3-d050-5d5b-a7e2-c5f5ad2a5408"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q098",
+      "retrieved_ids": [
+        "3f865bf8-657e-5015-8e42-df1fbdf96695",
+        "ad66800f-b0f6-5ae5-9fff-43356c048034",
+        "61cc5826-7178-536e-8572-22c5712233a8",
+        "bed2bc71-8c4f-5f92-9fde-3e9750bca4c5",
+        "dd6a1499-a06f-553e-8900-f4de8d6a23d4",
+        "e425e0cf-d1e6-52ca-b69d-34547bf2bf22",
+        "750d93af-8bec-53c0-a064-c2d6618f02ac"
+      ],
+      "precision": 0.42857142857142855,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.9469024295259745,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.3398328000330366,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        },
+        "fusion": {
+          "precision": 0.42857142857142855,
+          "recall": 1.0
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q099",
+      "retrieved_ids": [
+        "3f865bf8-657e-5015-8e42-df1fbdf96695",
+        "ad66800f-b0f6-5ae5-9fff-43356c048034",
+        "dd6a1499-a06f-553e-8900-f4de8d6a23d4",
+        "61cc5826-7178-536e-8572-22c5712233a8",
+        "e425e0cf-d1e6-52ca-b69d-34547bf2bf22",
+        "4f6ffb8d-1632-547c-bebf-a2f0408bed78",
+        "fdab8592-3b04-5ffa-b955-db207630017e"
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 0.6666666666666666,
+      "mrr": 0.5,
+      "ndcg": 0.4776237035032179,
+      "hit_rate": 1,
+      "candidate_recall": 1.0,
+      "latency": 1.4654913999838755,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        },
+        "reranker": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        },
+        "fusion": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "7b0d4648-9e3d-54ad-b6f9-99ed82224a94"
+      ],
+      "relevant_missing_from_candidates": []
+    },
+    {
+      "query_id": "Q100",
+      "retrieved_ids": [
+        "793563a9-5126-5dc4-9b50-d73cc3e24a75",
+        "47e3ede7-2f6c-5b20-8f42-4f0ca376a3f7",
+        "587108c3-08b6-5459-904d-9618d6d3bc3e",
+        "4edafa53-beea-5dcf-aed1-c7b46ca455f2",
+        "70c4229f-150d-5cb2-8cfa-dc290096e3f3",
+        "bed2bc71-8c4f-5f92-9fde-3e9750bca4c5",
+        "4f6ffb8d-1632-547c-bebf-a2f0408bed78"
+      ],
+      "precision": 0.14285714285714285,
+      "recall": 0.3333333333333333,
+      "mrr": 1.0,
+      "ndcg": 0.46927872602275644,
+      "hit_rate": 1,
+      "candidate_recall": 0.6666666666666666,
+      "latency": 1.3849732999806292,
+      "diagnostic": {
+        "jina": {
+          "precision": 0.14285714285714285,
+          "recall": 0.3333333333333333
+        },
+        "reranker": {
+          "precision": 0.14285714285714285,
+          "recall": 0.3333333333333333
+        },
+        "fusion": {
+          "precision": 0.14285714285714285,
+          "recall": 0.3333333333333333
+        }
+      },
+      "relevant_found_in_top20_but_not_top7": [
+        "b3e36286-0cce-5b81-9396-a00196183e5d"
+      ],
+      "relevant_missing_from_candidates": [
+        "49189d61-3d21-5b1e-8862-7414ec1793c8"
+      ]
+    }
+  ]
+}
