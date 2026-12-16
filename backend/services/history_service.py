@@ -140,4 +140,11 @@ def delete_conversation(conversation_id: str) -> bool:
     return cursor.rowcount > 0
 
 
+def delete_conversations_for_project(project_path: str) -> int:
+    """Supprimer toutes les conversations d'un projet (projet retire)."""
+    with _connect() as conn:
+        cursor = conn.execute("DELETE FROM conversations WHERE project_path = ?", (project_path,))
+    return cursor.rowcount
+
+
 init_db()

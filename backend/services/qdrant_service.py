@@ -34,12 +34,8 @@ def get_jina_model():
     return model
 
 
-def index_components(project_path: str, components: list[dict]):
-    if not components:
-        raise ValueError("No components found.")
-
-    model = get_jina_model()
-    dimension = model.get_embedding_dimension()
+def _ensure_collection(dimension: int):
+    """Creer la collection Jina si besoin, sinon verifier sa dimension."""
 
     # Créer la collection Jina si nécessaire
     if not client.collection_exists(COLLECTION_NAME):
@@ -61,7 +57,32 @@ def index_components(project_path: str, components: list[dict]):
                 f"Collection incompatible avec Jina ({dimension} dimensions)."
             )
 
-    project = str(Path(project_path).resolve())
+    # Index de payload : filtres par projet rapides meme avec beaucoup de projets
+    schema = client.get_collection(COLLECTION_NAME).payload_schema or {}
+    for key in ("project_path", "index_version"):
+        if key not in schema:
+            client.create_payload_index(
+                collection_name=COLLECTION_NAME,
+                field_name=key,
+                field_schema=models.PayloadSchemaType.KEYWORD,
+                wait=True,
+            )
+
+
+def point_id(project: str, component: dict) -> str:
+    """Identifiant deterministe d'un chunk (utilise par qrels_100.json :
+    ne pas changer ce schema)."""
+    symbol = (
+        f"{project}:{component['file']}:"
+        f"{component['name']}:{component['start_line']}"
+    )
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, symbol))
+
+
+def _build_points(project: str, components: list[dict], extra_payload: dict | None = None):
+    """Embeddings Jina + points Qdrant (meme preparation qu'avant)."""
+    model = get_jina_model()
+    _ensure_collection(model.get_embedding_dimension())
 
     # Préparer les documents comme dans jina_test
     documents = [
@@ -79,27 +100,41 @@ def index_components(project_path: str, components: list[dict]):
     points = []
 
     for component, vector in zip(components, vectors):
-        symbol = (
-            f"{project}:{component['file']}:"
-            f"{component['name']}:{component['start_line']}"
-        )
-
         points.append(
             models.PointStruct(
-                id=str(uuid.uuid5(uuid.NAMESPACE_URL, symbol)),
+                id=point_id(project, component),
                 vector=vector.tolist(),
                 payload={
                     **component,
-                    "project_path": project
+                    "project_path": project,
+                    **(extra_payload or {}),
                 }
             )
         )
+    return points
 
-    client.upsert(
-        collection_name=COLLECTION_NAME,
-        points=points,
-        wait=True
-    )
+
+UPSERT_BATCH = 64
+
+
+def _upsert(points):
+    for start in range(0, len(points), UPSERT_BATCH):
+        client.upsert(
+            collection_name=COLLECTION_NAME,
+            points=points[start:start + UPSERT_BATCH],
+            wait=True
+        )
+
+
+def index_components(project_path: str, components: list[dict]):
+    """Upsert simple (ancien comportement, garde pour compatibilite).
+    Pour reindexer un projet, utiliser replace_project_index()."""
+    if not components:
+        raise ValueError("No components found.")
+
+    project = str(Path(project_path).resolve())
+    points = _build_points(project, components)
+    _upsert(points)
 
     # Le projet a change : reconstruire son graphe de dependances
     _dependency_cache.pop(project, None)
@@ -119,6 +154,118 @@ def _project_filter(project: str):
             )
         ]
     )
+
+
+# ======================================
+# REINDEXATION SURE (par projet)
+# ======================================
+
+def replace_project_index(project_path: str, components: list[dict], on_stage=None):
+    """Remplacer l'index d'UN projet sans toucher aux autres.
+
+    1. Embeddings calcules d'abord : si ca echoue, l'ancien index reste intact.
+    2. Upsert avec une nouvelle "index_version" (memes IDs deterministes :
+       les chunks inchanges sont simplement mis a jour).
+    3. Suppression des chunks de CE projet qui n'ont pas cette version
+       (fichiers supprimes, symboles renommes, lignes deplacees).
+    4. Invalidation du graphe de dependances du projet.
+    """
+    if not components:
+        raise ValueError("No text chunks found in this project.")
+
+    stage = on_stage or (lambda *_: None)
+    project = str(Path(project_path).resolve())
+    version = uuid.uuid4().hex
+
+    stage("embedding", len(components))
+    points = _build_points(project, components, {"index_version": version})
+
+    stage("saving", len(points))
+    _upsert(points)
+
+    stage("cleaning", None)
+    stale_filter = models.Filter(
+        must=[models.FieldCondition(key="project_path", match=models.MatchValue(value=project))],
+        must_not=[models.FieldCondition(key="index_version", match=models.MatchValue(value=version))],
+    )
+    stale = count_points(stale_filter)
+    client.delete(
+        collection_name=COLLECTION_NAME,
+        points_selector=models.FilterSelector(filter=stale_filter),
+        wait=True,
+    )
+
+    _dependency_cache.pop(project, None)
+    return {
+        "collection": COLLECTION_NAME,
+        "index_version": version,
+        "indexed_components": len(points),
+        "stale_removed": stale,
+    }
+
+
+def count_points(query_filter) -> int:
+    if not client.collection_exists(COLLECTION_NAME):
+        return 0
+    return client.count(
+        collection_name=COLLECTION_NAME, count_filter=query_filter, exact=True
+    ).count
+
+
+def project_index_stats(project_path: str) -> dict:
+    """Nombre de chunks et de fichiers indexes pour un projet."""
+    project = str(Path(project_path).resolve())
+    if not client.collection_exists(COLLECTION_NAME):
+        return {"chunks": 0, "files": 0}
+    files, chunks, offset = set(), 0, None
+    while True:
+        points, offset = client.scroll(
+            collection_name=COLLECTION_NAME,
+            scroll_filter=_project_filter(project),
+            limit=1000,
+            offset=offset,
+            with_payload=["file"],
+            with_vectors=False,
+        )
+        chunks += len(points)
+        files.update(p.payload.get("file") for p in points)
+        if offset is None:
+            break
+    return {"chunks": chunks, "files": len(files)}
+
+
+def indexed_project_paths() -> set[str]:
+    """Tous les project_path presents dans la collection."""
+    if not client.collection_exists(COLLECTION_NAME):
+        return set()
+    paths, offset = set(), None
+    while True:
+        points, offset = client.scroll(
+            collection_name=COLLECTION_NAME,
+            limit=1000,
+            offset=offset,
+            with_payload=["project_path"],
+            with_vectors=False,
+        )
+        paths.update(p.payload.get("project_path") for p in points)
+        if offset is None:
+            break
+    paths.discard(None)
+    return paths
+
+
+def delete_project_index(project_path: str) -> int:
+    """Supprimer les chunks d'UN projet (jamais la collection entiere)."""
+    project = str(Path(project_path).resolve())
+    removed = count_points(_project_filter(project))
+    if removed:
+        client.delete(
+            collection_name=COLLECTION_NAME,
+            points_selector=models.FilterSelector(filter=_project_filter(project)),
+            wait=True,
+        )
+    _dependency_cache.pop(project, None)
+    return removed
 
 
 # ======================================

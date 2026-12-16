@@ -1,18 +1,28 @@
-/* CodeMind AI — interface web (servie par FastAPI sur /app). */
+/* CodeMind AI — interface web multi-projets (servie par frontend/app.py). */
 
 const API = new URLSearchParams(location.search).get("api") || window.CODEMIND_API_URL || "http://localhost:8000";
-const DEFAULT_PROJECT = "C:/Users/ASUS/Desktop/projects/AlloService/AlloService-main";
 const EVIDENCE_VISIBLE = 6;
+const POLL_MS = 2000;
 
+// Questions generiques : valables pour n'importe quel projet
 const SUGGESTIONS = [
-  ["Authentification", "How does user registration work, from the controller to the database?"],
-  ["JWT", "Which claims are stored in the JWT token and how is it signed?"],
-  ["Sécurité", "Which endpoints are public and which require a role?"],
-  ["Données", "How is OffreDto assembled from an Offre entity?"],
+  ["Architecture", "Give an overview of this project's architecture and its main modules."],
+  ["Points d'entrée", "What are the main entry points, and how does a request or call flow through the code?"],
+  ["Données", "Which data models exist and how are they created, validated and stored?"],
+  ["Sécurité", "How are authentication, authorization or input validation handled, if at all?"],
 ];
 
 const $ = (id) => document.getElementById(id);
-const state = { conversationId: null, conversations: [], busy: false, turns: 0 };
+const state = {
+  projects: [],
+  projectId: localStorage.getItem("codemind.projectId"),
+  conversationId: null,
+  conversations: [],
+  busy: false,
+  turns: 0,
+  pollTimer: null,
+  inspected: null,
+};
 
 /* ---------------- API ---------------- */
 
@@ -29,20 +39,25 @@ async function api(method, path, body) {
   }
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
-    const titles = { 429: "Limite Groq atteinte", 413: "Requête trop grande pour Groq", 404: "Introuvable", 400: "Requête invalide", 503: "Groq injoignable" };
-    throw new ApiError(titles[response.status] || `Erreur ${response.status}`, typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail || data));
+    const titles = {
+      429: "Limite Groq atteinte", 413: "Requête trop grande", 404: "Introuvable", 400: "Requête invalide",
+      401: "Authentification requise", 403: "Accès refusé", 409: "Action impossible", 503: "Service injoignable",
+    };
+    const detail = data.detail;
+    const message = typeof detail === "string" ? detail : (detail && detail.message) || JSON.stringify(detail || data);
+    throw new ApiError(titles[response.status] || `Erreur ${response.status}`, message, detail && detail.code);
   }
   return data;
 }
 class ApiError extends Error {
-  constructor(title, detail) { super(detail); this.title = title; }
+  constructor(title, detail, code) { super(detail); this.title = title; this.code = code; }
 }
 
 /* ---------------- Helpers ---------------- */
 
-const projectPath = () => $("projectPath").value.trim();
 const baseName = (p) => (p || "").replace(/[\\/]+$/, "").split(/[\\/]/).pop();
-const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const escapeHtml = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const currentProject = () => state.projects.find((p) => p.id === state.projectId) || null;
 
 function el(tag, cls, html) {
   const node = document.createElement(tag);
@@ -56,7 +71,7 @@ function toast(text) {
   t.textContent = text;
   t.classList.add("show");
   clearTimeout(toast.timer);
-  toast.timer = setTimeout(() => t.classList.remove("show"), 1800);
+  toast.timer = setTimeout(() => t.classList.remove("show"), 2200);
 }
 
 function renderMarkdown(text) {
@@ -89,23 +104,377 @@ function relativeGroup(iso) {
 }
 const timeOf = (iso) => new Date(iso).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
 
-/* ---------------- Historique ---------------- */
+const ICONS = {
+  local: '<svg viewBox="0 0 16 16"><path d="M2 4.5A1.5 1.5 0 0 1 3.5 3h3l1.5 1.5h4.5A1.5 1.5 0 0 1 14 6v5.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 11.5z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>',
+  github: '<svg viewBox="0 0 16 16"><path fill="currentColor" d="M8 .2a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.5 7.5 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.5 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 .2z"/></svg>',
+  reindex: '<svg viewBox="0 0 20 20"><path d="M4 10a6 6 0 0 1 10.2-4.3M16 10a6 6 0 0 1-10.2 4.3M14.5 3v3h-3M5.5 17v-3h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  trash: '<svg viewBox="0 0 16 16"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M5 4.5l.5 8.5h5l.5-8.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+};
 
-async function loadHistory() {
+const STATUS_LABELS = { indexed: "Indexé", registered: "Non indexé", queued: "En attente", indexing: "Indexation", failed: "Échec" };
+
+/* ---------------- Projets ---------------- */
+
+async function loadProjects() {
   try {
-    const data = await api("GET", `/conversations?project_path=${encodeURIComponent(projectPath())}`);
-    state.conversations = data.conversations || [];
+    const data = await api("GET", "/projects");
+    state.projects = data.projects || [];
     setApi(true);
   } catch (error) {
-    state.conversations = [];
-    setApi(error.title !== "Backend injoignable", error.title === "Backend injoignable" ? "Backend hors ligne" : null);
+    state.projects = [];
+    setApi(false, error.title === "Backend injoignable" ? "Backend hors ligne" : null);
   }
-  renderHistory();
+  if (!currentProject() && state.projects.length) {
+    selectProject((state.projects.find((p) => p.chat_ready) || state.projects[0]).id, { silent: true });
+  }
+  renderProjects();
+  renderProjectHeader();
+  schedulePolling();
 }
 
 function setApi(ok, label) {
   $("apiDot").className = "dot " + (ok ? "ok" : "err");
   $("apiStatus").textContent = label || (ok ? "API connectée · Groq" : "API indisponible");
+}
+
+function projectMeta(p) {
+  if (p.status === "queued" || p.status === "indexing") {
+    return (p.progress && p.progress.label) || p.status_message || STATUS_LABELS[p.status];
+  }
+  const parts = [];
+  if (p.chunk_count) parts.push(`${p.chunk_count} chunks`);
+  if (p.source_type === "github") parts.push(`${p.branch}${p.indexed_commit ? "@" + p.indexed_commit.slice(0, 7) : ""}`);
+  return parts.join(" · ");
+}
+
+function renderProjects() {
+  const list = $("projectList");
+  list.innerHTML = "";
+  if (!state.projects.length) {
+    list.appendChild(el("div", "proj-empty", "Aucun projet. Ajoute un dossier local ou un dépôt GitHub."));
+    return;
+  }
+  for (const p of state.projects) {
+    const row = el("div", "proj" + (p.id === state.projectId ? " active" : ""));
+    row.tabIndex = 0;
+    row.setAttribute("role", "button");
+    row.title = p.source_type === "github" ? `${p.github_url} (${p.visibility})` : p.local_path || p.name;
+    row.appendChild(el("span", "proj-icon", ICONS[p.source_type]));
+    row.appendChild(el("div", "proj-name", escapeHtml(p.name)));
+
+    const meta = el("div", "proj-meta");
+    meta.append(el("span", `pill ${p.status}`, STATUS_LABELS[p.status] || p.status), el("span", "", escapeHtml(projectMeta(p))));
+    row.appendChild(meta);
+
+    const actions = el("div", "proj-actions");
+    const re = el("button", "proj-act", ICONS.reindex);
+    re.type = "button";
+    re.title = p.source_type === "github" ? "Récupérer le dernier commit et réindexer" : "Réindexer";
+    re.setAttribute("aria-label", re.title);
+    re.disabled = p.status === "queued" || p.status === "indexing";
+    re.onclick = (e) => { e.stopPropagation(); reindexProject(p); };
+    const del = el("button", "proj-act danger", ICONS.trash);
+    del.type = "button";
+    del.title = "Retirer le projet (index et conversations)";
+    del.setAttribute("aria-label", del.title);
+    del.onclick = (e) => { e.stopPropagation(); confirmRemoveProject(del, actions, p); };
+    actions.append(re, del);
+    row.appendChild(actions);
+
+    row.onclick = () => selectProject(p.id);
+    row.onkeydown = (e) => { if (e.key === "Enter") selectProject(p.id); };
+    list.appendChild(row);
+  }
+}
+
+function selectProject(id, { silent = false } = {}) {
+  if (state.busy && !silent) return toast("Attends la fin de la réponse en cours");
+  const changed = id !== state.projectId;
+  state.projectId = id;
+  localStorage.setItem("codemind.projectId", id);
+  if (changed || silent) {
+    // Jamais la conversation d'un autre projet
+    state.conversationId = null;
+    resetThread();
+    setTitle(null);
+  }
+  renderProjects();
+  renderProjectHeader();
+  loadHistory();
+  closeDrawer();
+}
+
+function renderProjectHeader() {
+  const p = currentProject();
+  $("crumbProject").textContent = p ? p.name : "Aucun projet";
+  const meta = [];
+  if (p) {
+    meta.push(p.source_type === "github" ? `GitHub · ${p.visibility === "private" ? "privé" : "public"} · ${p.branch}` : "Local");
+    if (p.indexed_commit) meta.push(p.indexed_commit.slice(0, 7));
+    if (p.file_count) meta.push(`${p.file_count} fichiers`);
+  }
+  $("topMeta").textContent = meta.join(" · ");
+
+  const notice = $("projectNotice");
+  notice.className = "notice";
+  notice.innerHTML = "";
+  let show = true;
+  if (!p) {
+    notice.innerHTML = `<span class="grow"><strong>Aucun projet sélectionné.</strong> Ajoute un dossier local ou un dépôt GitHub pour commencer.</span>`;
+    const b = el("button", "btn btn-primary", "Ajouter un projet");
+    b.onclick = openAddModal;
+    notice.appendChild(b);
+  } else if (p.status === "queued" || p.status === "indexing") {
+    notice.classList.add("warn");
+    const step = (p.progress && p.progress.label) || p.status_message || "Indexation";
+    notice.innerHTML = `<span class="grow"><strong>Indexation en cours</strong> — ${escapeHtml(step)}${p.progress && p.progress.count ? ` (${p.progress.count} chunks)` : ""}.
+      ${p.chat_ready ? "Les réponses utilisent l'index précédent en attendant." : "Le chat sera disponible à la fin."}</span>`;
+  } else if (!p.chat_ready) {
+    notice.classList.add(p.status === "failed" ? "err" : "warn");
+    notice.innerHTML = `<span class="grow"><strong>Ce projet n'est pas encore indexé.</strong> ${escapeHtml(p.status === "failed" ? p.status_message || "" : "Indexe-le pour pouvoir poser des questions.")}</span>`;
+    const b = el("button", "btn btn-primary", "Indexer");
+    b.onclick = () => reindexProject(p);
+    notice.appendChild(b);
+  } else if (p.status_message && p.status_message.startsWith("Indexing failed")) {
+    notice.classList.add("err");
+    notice.innerHTML = `<span class="grow">${escapeHtml(p.status_message)}</span>`;
+  } else {
+    show = false;
+  }
+  notice.hidden = !show;
+  syncComposer();
+}
+
+async function reindexProject(p) {
+  try {
+    await api("POST", `/projects/${p.id}/reindex`, { update_source: true });
+    toast(`Indexation de ${p.name} lancée`);
+    await loadProjects();
+  } catch (error) {
+    toast(error.message);
+  }
+}
+
+function confirmRemoveProject(button, actions, p) {
+  if (!button.classList.contains("confirm")) {
+    button.classList.add("confirm");
+    actions.classList.add("show");
+    button.textContent = "Retirer ?";
+    setTimeout(() => { if (button.isConnected) renderProjects(); }, 3500);
+    return;
+  }
+  // Confirmation explicite exigee par l'API : le nom du projet
+  api("DELETE", `/projects/${p.id}?confirm=${encodeURIComponent(p.name)}`)
+    .then((r) => {
+      toast(`${p.name} retiré (${r.chunks_removed} chunks supprimés)`);
+      if (p.id === state.projectId) { state.projectId = null; localStorage.removeItem("codemind.projectId"); }
+      loadProjects();
+    })
+    .catch((error) => { toast(error.message); renderProjects(); });
+}
+
+function schedulePolling() {
+  clearTimeout(state.pollTimer);
+  const running = state.projects.some((p) => p.status === "queued" || p.status === "indexing");
+  if (!running) return;
+  state.pollTimer = setTimeout(async () => {
+    const before = currentProject();
+    await loadProjects();
+    const after = currentProject();
+    if (before && after && before.status !== after.status && after.status === "indexed") {
+      toast(`${after.name} est indexé (${after.chunk_count} chunks)`);
+    }
+  }, POLL_MS);
+}
+
+/* ---------------- Ajouter un projet ---------------- */
+
+function openAddModal() {
+  $("addModal").hidden = false;
+  switchTab("github");
+  setTimeout(() => $("ghUrl").focus(), 50);
+}
+function closeAddModal() { $("addModal").hidden = true; }
+
+function switchTab(tab) {
+  $("tabGithub").classList.toggle("active", tab === "github");
+  $("tabLocal").classList.toggle("active", tab === "local");
+  $("paneGithub").hidden = tab !== "github";
+  $("paneLocal").hidden = tab !== "local";
+}
+
+function setMsg(id, text, kind) {
+  const m = $(id);
+  m.textContent = text || "";
+  m.className = "form-msg" + (kind ? " " + kind : "");
+}
+
+function setBusy(button, busy) {
+  button.disabled = busy;
+  button.classList.toggle("busy", busy);
+}
+
+async function inspectRepository(e) {
+  if (e) e.preventDefault();
+  const url = $("ghUrl").value.trim();
+  if (!url) return;
+  const btn = $("ghCheckBtn");
+  setBusy(btn, true);
+  setMsg("ghMsg", "Vérification du dépôt…");
+  $("ghResult").hidden = $("ghAuth").hidden = $("ghImport").hidden = true;
+  try {
+    const info = await api("GET", `/github/inspect?url=${encodeURIComponent(url)}`);
+    state.inspected = info;
+    renderInspection(info);
+    setMsg("ghMsg", "");
+  } catch (error) {
+    state.inspected = null;
+    setMsg("ghMsg", error.message, "err");
+  } finally {
+    setBusy(btn, false);
+  }
+}
+
+function renderInspection(info) {
+  const card = $("ghResult");
+  const badge = info.accessible
+    ? (info.visibility === "public" ? '<span class="repo-badge public">Public</span>' : '<span class="repo-badge private">Privé · accès OK</span>')
+    : '<span class="repo-badge locked">Privé ou introuvable</span>';
+  card.innerHTML = `<div class="repo-title">${badge}<span>${escapeHtml(info.owner)}/${escapeHtml(info.repo)}</span></div>
+    <div class="repo-msg">${escapeHtml(info.message)}</div>`;
+  if (info.already_imported && info.already_imported.length) {
+    card.appendChild(el("div", "repo-msg", `Déjà importé : ${info.already_imported.map((p) => `${escapeHtml(p.name)} (${escapeHtml(p.branch)})`).join(", ")}`));
+  }
+  card.hidden = false;
+
+  if (!info.accessible) {
+    renderAuthHelp(info);
+    return;
+  }
+  const select = $("ghBranch");
+  select.innerHTML = "";
+  for (const b of info.branches) {
+    const o = el("option", "", escapeHtml(b + (b === info.default_branch ? "  (par défaut)" : "")));
+    o.value = b;
+    if (b === (info.branch_hint || info.default_branch)) o.selected = true;
+    select.appendChild(o);
+  }
+  $("ghImport").hidden = false;
+}
+
+async function renderAuthHelp(info) {
+  const box = $("ghAuth");
+  box.hidden = false;
+  box.innerHTML = "<div>Chargement des comptes GitHub…</div>";
+  let auth = { providers: [], connect: {} };
+  try { auth = await api("GET", "/github/auth"); } catch { /* ignore */ }
+  const gcm = auth.providers.find((p) => p.name === "gcm") || {};
+  const gh = auth.providers.find((p) => p.name === "gh") || {};
+  const accounts = (gcm.accounts || []).join(", ");
+  box.innerHTML = `
+    <div><strong>Ce dépôt nécessite une authentification</strong> (ou il n'existe pas).
+      ${accounts ? `Compte connecté via Git Credential Manager : <strong>${escapeHtml(accounts)}</strong> — il n'a pas accès à ce dépôt.` : "Aucun compte GitHub n'est connecté sur ce poste."}</div>
+    <div>Permissions minimales recommandées : jeton <em>fine-grained</em> avec <strong>Contents : Read-only</strong>, limité à ce dépôt. CodeMind ne voit jamais le jeton : il reste dans le gestionnaire d'identifiants Windows.</div>
+    <div class="row"></div>`;
+  const row = box.querySelector(".row");
+  if (gcm.available) {
+    const connect = el("button", "btn", accounts ? "Connecter un autre compte" : "Connecter GitHub");
+    connect.type = "button";
+    connect.onclick = () => connectGithub(connect);
+    row.appendChild(connect);
+  } else if (!gh.available) {
+    row.appendChild(el("span", "", "Installe Git for Windows (Git Credential Manager) ou GitHub CLI puis lance <code>gh auth login</code>."));
+  }
+  const again = el("button", "btn", "Vérifier à nouveau");
+  again.type = "button";
+  again.onclick = () => inspectRepository();
+  row.appendChild(again);
+}
+
+async function connectGithub(button) {
+  setBusy(button, true);
+  setMsg("ghMsg", "Termine la connexion dans la fenêtre Git Credential Manager…");
+  try {
+    let status = await api("POST", "/github/connect");
+    while (status.state === "running") {
+      await new Promise((r) => setTimeout(r, 2000));
+      status = (await api("GET", "/github/auth")).connect;
+    }
+    if (status.state === "connected") {
+      setMsg("ghMsg", "Compte GitHub connecté. Nouvelle vérification…", "ok");
+      await inspectRepository();
+    } else {
+      setMsg("ghMsg", status.message || "Connexion annulée.", "err");
+    }
+  } catch (error) {
+    setMsg("ghMsg", error.message, "err");
+  } finally {
+    if (button.isConnected) setBusy(button, false);
+  }
+}
+
+async function importRepository() {
+  const info = state.inspected;
+  if (!info) return;
+  const btn = $("ghImportBtn");
+  setBusy(btn, true);
+  setMsg("ghMsg", "Clonage du dépôt (lecture seule, aucun script exécuté)…");
+  try {
+    const data = await api("POST", "/projects/github", {
+      url: info.url, branch: $("ghBranch").value, name: $("ghName").value.trim() || null, index: true,
+    });
+    toast(data.created ? `${data.project.name} importé — indexation lancée` : `${data.project.name} était déjà importé`);
+    closeAddModal();
+    $("ghUrl").value = $("ghName").value = "";
+    state.inspected = null;
+    $("ghResult").hidden = $("ghAuth").hidden = $("ghImport").hidden = true;
+    setMsg("ghMsg", "");
+    await loadProjects();
+    selectProject(data.project.id);
+  } catch (error) {
+    setMsg("ghMsg", error.message, "err");
+  } finally {
+    setBusy(btn, false);
+  }
+}
+
+async function addLocalProject(e) {
+  e.preventDefault();
+  const path = $("localPath").value.trim();
+  if (!path) return;
+  const btn = $("localAddBtn");
+  setBusy(btn, true);
+  setMsg("localMsg", "Vérification du dossier…");
+  try {
+    const data = await api("POST", "/projects/local", {
+      path, name: $("localName").value.trim() || null, index: $("localIndex").checked,
+    });
+    toast(data.created ? `${data.project.name} ajouté` : `${data.project.name} était déjà enregistré`);
+    closeAddModal();
+    $("localPath").value = $("localName").value = "";
+    setMsg("localMsg", "");
+    await loadProjects();
+    selectProject(data.project.id);
+  } catch (error) {
+    setMsg("localMsg", error.message, "err");
+  } finally {
+    setBusy(btn, false);
+  }
+}
+
+/* ---------------- Historique (par projet) ---------------- */
+
+async function loadHistory() {
+  if (!state.projectId) { state.conversations = []; renderHistory(); return; }
+  const requested = state.projectId;
+  try {
+    const data = await api("GET", `/conversations?project_id=${encodeURIComponent(requested)}`);
+    if (requested !== state.projectId) return;   // projet change entre-temps
+    state.conversations = data.conversations || [];
+  } catch {
+    state.conversations = [];
+  }
+  renderHistory();
 }
 
 function renderHistory() {
@@ -133,7 +502,7 @@ function renderHistory() {
     const exchanges = Math.ceil(conv.message_count / 2);
     row.appendChild(el("div", "conv-meta", `${exchanges ? `${exchanges} échange${exchanges > 1 ? "s" : ""}` : "vide"} · ${timeOf(conv.updated_at)}`));
 
-    const del = el("button", "conv-del", '<svg viewBox="0 0 16 16"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M5 4.5l.5 8.5h5l.5-8.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+    const del = el("button", "conv-del", ICONS.trash);
     del.type = "button";
     del.setAttribute("aria-label", "Supprimer la conversation");
     del.onclick = (e) => { e.stopPropagation(); confirmDelete(del, conv); };
@@ -258,12 +627,18 @@ function groupSources(sources) {
   const byFile = new Map();
   for (const s of sources || []) {
     if (!s || !s.file) continue;
-    if (!byFile.has(s.file)) byFile.set(s.file, []);
-    if (s.start_line) byFile.get(s.file).push([s.start_line, s.end_line || s.start_line]);
+    if (!byFile.has(s.file)) byFile.set(s.file, { ranges: [], kinds: new Set(), dependencyOf: new Set() });
+    const entry = byFile.get(s.file);
+    if (s.start_line) entry.ranges.push([s.start_line, s.end_line || s.start_line]);
+    entry.kinds.add(s.retrieval || "search");
+    if (s.dependency_of) entry.dependencyOf.add(baseName(s.dependency_of));
   }
-  return [...byFile.entries()].map(([file, ranges]) => ({
+  return [...byFile.entries()].map(([file, e]) => ({
     file,
-    ranges: ranges.sort((a, b) => a[0] - b[0]),
+    ranges: e.ranges.sort((a, b) => a[0] - b[0]),
+    // "search" l'emporte : le fichier a ete trouve par la recherche elle-meme
+    kind: e.kinds.has("search") ? "search" : e.kinds.has("dependency") ? "dependency" : "file",
+    dependencyOf: [...e.dependencyOf],
   }));
 }
 
@@ -291,8 +666,12 @@ function renderEvidence(sources, answer) {
     const li = el("li", "ev");
     if (i >= EVIDENCE_VISIBLE) li.hidden = true;
     const dir = f.file.split(/[\\/]/).slice(0, -1).join("/");
-    li.appendChild(el("div", "ev-file" + (f.cited ? " cited" : ""), escapeHtml(baseName(f.file))));
-    li.title = f.cited ? "Cité dans la réponse" : "Fourni au modèle";
+    const tag = f.kind === "dependency" ? '<span class="ev-tag dependency">dép.</span>'
+      : f.kind === "file" ? '<span class="ev-tag file">lu</span>' : "";
+    li.appendChild(el("div", "ev-file" + (f.cited ? " cited" : ""), escapeHtml(baseName(f.file)) + tag));
+    li.title = (f.cited ? "Cité dans la réponse. " : "Fourni au modèle. ")
+      + (f.kind === "dependency" ? `Ajouté par expansion de dépendances (utilisé par ${f.dependencyOf.join(", ") || "un résultat"}).`
+        : f.kind === "file" ? "Lu en entier par l'agent (read_project_file)." : "Trouvé par la recherche (Jina + rerank).");
     li.appendChild(el("div", "ev-path", escapeHtml(dir.replace(/^src\/main\/java\//, "…/"))));
     if (f.ranges.length) {
       const lines = el("div", "ev-lines");
@@ -309,6 +688,9 @@ function renderEvidence(sources, answer) {
     more.onclick = () => { list.querySelectorAll("[hidden]").forEach((n) => (n.hidden = false)); more.remove(); };
     aside.appendChild(more);
   }
+  if (files.some((f) => f.kind !== "search")) {
+    aside.appendChild(el("div", "evidence-legend", "<span class=\"ev-tag dependency\">dép.</span> expansion de dépendances · <span class=\"ev-tag file\">lu</span> fichier lu par l'agent"));
+  }
   return aside;
 }
 
@@ -318,7 +700,10 @@ function fillTurn(turn, data, elapsedMs) {
 
   const answer = el("div", "answer", renderMarkdown(data.answer));
   enhanceCode(answer);
-  body.append(answer, renderEvidence(data.sources, data.answer || ""));
+  body.appendChild(answer);
+  // Question hors du projet : pas de preuves a afficher
+  if ((data.sources || []).length) body.appendChild(renderEvidence(data.sources, data.answer || ""));
+  else body.classList.add("no-evidence");
 
   const foot = el("div", "turn-foot");
   const tools = data.tools_used || [];
@@ -353,16 +738,19 @@ function showError(turn, error, question) {
 
 async function ask(question) {
   question = question.trim();
+  const project = currentProject();
   if (!question || state.busy) return;
+  if (!project || !project.chat_ready) return toast("Sélectionne un projet indexé");
   state.busy = true;
   syncComposer();
 
+  const projectId = project.id;
   const turn = addTurn(question);
   turn.scrollIntoView({ behavior: "smooth", block: "start" });
   const stop = showPending(turn);
 
   try {
-    const payload = { project_path: projectPath(), question };
+    const payload = { project_id: projectId, question };
     if (state.conversationId) payload.conversation_id = state.conversationId;
     const data = await api("POST", "/chat", payload);
     const elapsed = stop();
@@ -382,44 +770,21 @@ async function ask(question) {
 
 function syncComposer() {
   const q = $("question");
-  $("sendBtn").disabled = state.busy || !q.value.trim();
-  q.placeholder = state.busy ? "CodeMind analyse le code…" : "Pose une question sur le code…";
+  const project = currentProject();
+  const ready = !!(project && project.chat_ready);
+  q.disabled = !ready;
+  $("sendBtn").disabled = state.busy || !ready || !q.value.trim();
+  q.placeholder = !project ? "Ajoute ou sélectionne un projet…"
+    : !ready ? "Indexe ce projet pour poser des questions…"
+    : state.busy ? "CodeMind analyse le code…"
+    : `Pose une question sur ${project.name}…`;
+  document.querySelectorAll(".suggestion").forEach((b) => (b.disabled = !ready));
 }
 
 function autoGrow() {
   const q = $("question");
   q.style.height = "auto";
   q.style.height = Math.min(q.scrollHeight, 200) + "px";
-}
-
-/* ---------------- Indexation ---------------- */
-
-async function indexProject() {
-  const btn = $("indexBtn");
-  const status = $("indexStatus");
-  if (btn.classList.contains("spin")) return;
-  btn.classList.add("spin");
-  status.className = "project-status";
-  status.textContent = "Indexation… (plusieurs minutes sur CPU)";
-  try {
-    const data = await api("POST", "/projects/index", { project_path: projectPath() });
-    status.className = "project-status ok";
-    status.textContent = `${data.total_components} chunks indexés`;
-  } catch (error) {
-    status.className = "project-status err";
-    status.textContent = error.message;
-  } finally {
-    btn.classList.remove("spin");
-  }
-}
-
-/* ---------------- Projet ---------------- */
-
-function syncProject() {
-  const name = baseName(projectPath()) || "—";
-  $("projectName").textContent = name;
-  $("crumbProject").textContent = name;
-  localStorage.setItem("codemind.project", projectPath());
 }
 
 /* ---------------- Tiroir mobile ---------------- */
@@ -429,9 +794,6 @@ function closeDrawer() { $("shell").classList.remove("drawer"); }
 /* ---------------- Initialisation ---------------- */
 
 function init() {
-  $("projectPath").value = localStorage.getItem("codemind.project") || DEFAULT_PROJECT;
-  syncProject();
-
   const sugg = $("suggestions");
   SUGGESTIONS.forEach(([tag, text]) => {
     const b = el("button", "suggestion");
@@ -459,21 +821,28 @@ function init() {
   });
 
   $("newBtn").onclick = newConversation;
-  $("indexBtn").onclick = indexProject;
   $("historyFilter").addEventListener("input", renderHistory);
-  $("projectPath").addEventListener("change", () => { syncProject(); newConversation(); loadHistory(); });
   $("menuBtn").onclick = () => $("shell").classList.add("drawer");
   $("scrim").onclick = closeDrawer;
 
+  // Ajouter un projet
+  $("addProjectBtn").onclick = openAddModal;
+  $("closeAddBtn").onclick = closeAddModal;
+  $("addModal").addEventListener("mousedown", (e) => { if (e.target === $("addModal")) closeAddModal(); });
+  $("tabGithub").onclick = () => switchTab("github");
+  $("tabLocal").onclick = () => switchTab("local");
+  $("paneGithub").addEventListener("submit", inspectRepository);
+  $("ghImportBtn").onclick = importRepository;
+  $("paneLocal").addEventListener("submit", addLocalProject);
+
   document.addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); newConversation(); }
-    if (e.key === "Escape") closeDrawer();
+    if (e.key === "Escape") { closeDrawer(); closeAddModal(); }
   });
 
   syncComposer();
   updateEmpty();
-  loadHistory();
-  $("question").focus();
+  loadProjects();
 }
 
 document.addEventListener("DOMContentLoaded", init);

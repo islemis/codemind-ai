@@ -32,16 +32,15 @@
         </div>
       </div>
 
-      <section class="project" aria-label="Projet">
-        <label class="eyebrow" for="projectPath">Projet</label>
-        <div class="project-field">
-          <input id="projectPath" class="mono" spellcheck="false" autocomplete="off">
-          <button class="icon-btn" id="indexBtn" title="Indexer le projet dans Qdrant" aria-label="Indexer le projet">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 0 1 10.2-4.3M16 10a6 6 0 0 1-10.2 4.3M14.5 3v3h-3M5.5 17v-3h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <section class="projects" aria-label="Mes projets">
+        <div class="projects-head">
+          <span class="eyebrow">Mes projets</span>
+          <button class="add-btn" id="addProjectBtn" type="button" aria-label="Ajouter un projet">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span>Ajouter</span>
           </button>
         </div>
-        <div class="project-name" id="projectName"></div>
-        <div class="project-status" id="indexStatus" role="status"></div>
+        <nav class="project-list" id="projectList" aria-label="Projets"></nav>
       </section>
 
       <button class="new-btn" id="newBtn">
@@ -77,6 +76,7 @@
       </header>
 
       <div class="scroll" id="scroll">
+        <div class="notice" id="projectNotice" hidden></div>
         <section class="empty" id="empty">
           <p class="eyebrow accent">Retrieval · Rerank · Dépendances · LLM</p>
           <h1>Interroge ton code.<br><em>Chaque réponse cite ses preuves.</em></h1>
@@ -98,6 +98,64 @@
     </main>
   </div>
   <div class="scrim" id="scrim"></div>
+
+  <!-- ============ AJOUTER UN PROJET ============ -->
+  <div class="modal-backdrop" id="addModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+      <header class="modal-head">
+        <h2 id="addTitle">Ajouter un projet</h2>
+        <button class="icon-btn" id="closeAddBtn" type="button" aria-label="Fermer">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" id="tabGithub" role="tab" type="button" data-tab="github">GitHub</button>
+        <button class="tab" id="tabLocal" role="tab" type="button" data-tab="local">Dossier local</button>
+      </div>
+
+      <!-- GitHub -->
+      <form class="pane" id="paneGithub" autocomplete="off">
+        <label class="field">
+          <span class="eyebrow">URL du dépôt</span>
+          <div class="field-row">
+            <input id="ghUrl" class="mono" placeholder="https://github.com/owner/repository" spellcheck="false">
+            <button class="btn" id="ghCheckBtn" type="submit">Vérifier</button>
+          </div>
+        </label>
+        <div class="repo-card" id="ghResult" hidden></div>
+        <div class="gh-auth" id="ghAuth" hidden></div>
+        <div class="gh-import" id="ghImport" hidden>
+          <label class="field">
+            <span class="eyebrow">Branche</span>
+            <select id="ghBranch" class="mono"></select>
+          </label>
+          <label class="field">
+            <span class="eyebrow">Nom affiché <em>(optionnel)</em></span>
+            <input id="ghName" maxlength="100">
+          </label>
+          <button class="btn btn-primary" id="ghImportBtn" type="button">Importer et indexer</button>
+        </div>
+        <p class="form-msg" id="ghMsg" role="status"></p>
+      </form>
+
+      <!-- Local -->
+      <form class="pane" id="paneLocal" autocomplete="off" hidden>
+        <label class="field">
+          <span class="eyebrow">Chemin du dossier</span>
+          <input id="localPath" class="mono" placeholder="C:\Users\…\Desktop\projects\mon-projet" spellcheck="false">
+        </label>
+        <p class="hint">Le dossier doit se trouver dans un dossier autorisé (par défaut <code>~/Desktop/projects</code>). Les fichiers ne sont ni déplacés ni modifiés.</p>
+        <label class="field">
+          <span class="eyebrow">Nom affiché <em>(optionnel)</em></span>
+          <input id="localName" maxlength="100">
+        </label>
+        <label class="check"><input type="checkbox" id="localIndex" checked> Indexer maintenant</label>
+        <button class="btn btn-primary" id="localAddBtn" type="submit">Ajouter le projet</button>
+        <p class="form-msg" id="localMsg" role="status"></p>
+      </form>
+    </div>
+  </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

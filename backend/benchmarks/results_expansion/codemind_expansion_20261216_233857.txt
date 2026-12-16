@@ -1,0 +1,49 @@
+CODEMIND AI - EVALUATION EXPANSION PAR DEPENDANCES
+Date : 2026-12-16T23:38:57 | Questions : 100
+Config : Jina top 20 -> fusion RRF (alpha=0.5) -> top 7 -> + deps (max 12)
+
+Comparaison juste = Expansion vs Fusion meme taille (meme nombre de chunks).
+
+Metrique                    Fus@7   Fus@12    Fus=N  Expans.   Gain=N
+Recall                      0.815    0.893    0.893    0.920   +0.028
+Recall complet (100%)       0.560    0.730    0.730    0.790   +0.060
+Precision                   0.287    0.186    0.193    0.198   +0.006
+MRR                         0.820    0.820    0.820    0.820   +0.000
+nDCG                        0.725    0.756    0.756    0.767   +0.010
+Hit rate                    1.000    1.000    1.000    1.000   +0.000
+Taille liste                7.000   12.000   11.680   11.680   +0.000
+Latence (s)                 2.578    2.578    2.578    2.617   +0.039
+
+Dependances ajoutees : 468 ; pertinentes : 29 (6.2%)
+Questions ameliorees vs fusion@7 : 28 / 100
+Expansion vs fusion meme taille : mieux sur 14, moins bien sur 7, egal sur 79
+
+CHUNKS RECUPERES PAR L'EXPANSION :
+  [Q001] recall 0.67 -> 1.00 : UserRepository.java
+  [Q002] recall 0.67 -> 1.00 : JwtUtils.java
+  [Q003] recall 0.67 -> 1.00 : LoginRequest.java
+  [Q008] recall 0.50 -> 1.00 : UserRepository.java
+  [Q010] recall 0.50 -> 1.00 : AuthResponse.java
+  [Q016] recall 0.50 -> 1.00 : User.java
+  [Q017] recall 0.60 -> 0.80 : UserDetailsServiceImpl.java
+  [Q019] recall 0.50 -> 1.00 : UserDetailsServiceImpl.java
+  [Q033] recall 0.67 -> 1.00 : UserRepository.java
+  [Q035] recall 0.67 -> 1.00 : UserDto.java
+  [Q044] recall 0.67 -> 1.00 : CategoryRepository.java
+  [Q051] recall 0.67 -> 1.00 : OffreRepository.java
+  [Q053] recall 0.50 -> 1.00 : UserRepository.java
+  [Q056] recall 0.67 -> 1.00 : OffreRepository.java
+  [Q059] recall 0.67 -> 1.00 : OffreRepository.java
+  [Q062] recall 0.33 -> 1.00 : OffreRequest.java, Offre.java
+  [Q064] recall 0.67 -> 1.00 : User.java
+  [Q067] recall 0.67 -> 1.00 : Offre.java
+  [Q069] recall 0.67 -> 1.00 : OffreDto.java
+  [Q071] recall 0.33 -> 0.67 : UserRepository.java
+  [Q073] recall 0.50 -> 1.00 : RegisterRequest.java
+  [Q074] recall 0.33 -> 0.67 : UserRepository.java
+  [Q084] recall 0.67 -> 1.00 : UserDto.java
+  [Q085] recall 0.33 -> 0.67 : UserDto.java
+  [Q090] recall 0.67 -> 1.00 : OffreRequest.java
+  [Q094] recall 0.33 -> 0.67 : OffreRepository.java
+  [Q097] recall 0.67 -> 1.00 : User.java
+  [Q099] recall 0.67 -> 1.00 : OffreDto.java
