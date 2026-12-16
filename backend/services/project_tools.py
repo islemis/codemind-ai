@@ -97,6 +97,9 @@ def build_project_tools(project_path: str, top_k: int = 7):
                 "start_line": item["start_line"],
                 "end_line": item["end_line"],
                 "score": item["score"],
+                # "dependency" = ajoute car utilise par un resultat de la recherche
+                "retrieval": item.get("retrieval", "search"),
+                "dependency_of": item.get("dependency_of"),
                 "code": code[:1500]
             })
 
