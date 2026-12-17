@@ -21,6 +21,7 @@ from langgraph.prebuilt import ToolNode, tools_condition
 from backend.local_project_service import load_local_project
 from backend.services.project_tools import build_project_tools
 from backend.services.context_budget import (
+    INITIAL_RETRIEVAL_ID,
     LLM_MAX_OUTPUT_TOKENS,
     estimate_tokens,
     fit_messages,
@@ -36,6 +37,10 @@ load_dotenv()
 # Modele Groq utilise par CodeMind AI (modifiable avec GROQ_MODEL dans .env)
 LLM_PROVIDER = "groq"
 LLM_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
+
+# Version de l'agent (prompt + utilisation des outils), enregistree dans
+# chaque ligne de l'evaluation. A changer quand l'un des deux change.
+AGENT_VERSION = "2026-12-17: strict prompt, automatic search_code, then tools chosen by the LLM"
 
 # max_tokens borne la generation : Groq le compte dans la limite par requete
 llm = ChatGroq(
@@ -77,10 +82,6 @@ def _history_messages(history: list[dict] | None):
     return messages
 
 
-# Identifiant de l'appel automatique au retriever (ne compte pas comme un tour d'outil)
-INITIAL_RETRIEVAL_ID = "initial_retrieval"
-
-
 # ======================================
 # PROMPT STRICT
 # ======================================
@@ -102,6 +103,18 @@ def _is_out_of_scope(answer: str) -> bool:
     """Reponse = le marqueur (eventuellement entoure de `, *, " ou [ ])."""
     text = re.sub(r"^[\s`*\"'\[]+", "", answer or "")
     return text.startswith(OUT_OF_SCOPE_MARKER.strip("[]"))
+
+
+def _message_text(message) -> str:
+    """Texte d'un message (contenu simple ou liste de blocs)."""
+    content = message.content
+    if isinstance(content, list):
+        return "\n".join(
+            block["text"]
+            for block in content
+            if isinstance(block, dict) and block.get("type") == "text"
+        )
+    return content or ""
 
 
 def build_system_prompt(project_name: str) -> str:
@@ -142,8 +155,11 @@ def _flatten_for_final(messages):
     flat = []
     for message in messages:
         if isinstance(message, ToolMessage):
+            # id (non envoye a Groq) : la recherche automatique reste
+            # reconnaissable pour le budget de tokens
             flat.append(HumanMessage(
-                content=f"[Result of tool {message.name}]\n{message.content}"
+                content=f"[Result of tool {message.name}]\n{message.content}",
+                id=message.tool_call_id
             ))
         elif isinstance(message, AIMessage):
             if message.content:
@@ -178,7 +194,8 @@ def chat_with_code(
         top_k=top_k
     )
 
-    # LLM avec accès aux outils
+    # LLM avec accès aux outils : après la recherche automatique,
+    # il choisit lui-même les outils supplémentaires
     llm_with_tools = llm.bind_tools(tools)
 
     # LLM sans outils pour la réponse finale
@@ -264,8 +281,10 @@ def chat_with_code(
         return {"messages": [response]}
 
     # 4. Recherche automatique : le retriever (Jina + reranker + deps)
-    # fournit les chunks AVANT le premier appel au LLM. Le LLM peut ensuite
-    # utiliser les outils s'il lui manque des informations.
+    # cherche avec la question complete AVANT le premier appel au LLM.
+    # Le LLM peut ensuite utiliser les outils s'il lui manque des informations.
+    # (Evaluation du 17/12 : sans elle, le LLM cherchait avec un seul mot
+    # et ne trouvait pas le bon code sur les questions difficiles.)
     search_tool = next(t for t in tools if t.name == "search_code")
     initial_results = search_tool.invoke({"query": question})
     initial_messages = [
@@ -381,17 +400,7 @@ def chat_with_code(
                 ),
                 "dependency_of": item.get("dependency_of"),
             })
-    content = result["messages"][-1].content
-
-    if isinstance(content, list):
-        answer = "\n".join(
-            block["text"]
-            for block in content
-            if isinstance(block, dict)
-            and block.get("type") == "text"
-        )
-    else:
-        answer = content
+    answer = _message_text(result["messages"][-1])
 
     # Question hors du projet : message fixe, aucune preuve affichee
     out_of_scope = _is_out_of_scope(answer)
@@ -403,7 +412,10 @@ def chat_with_code(
     output = {
         "answer": answer,
         "sources": sources,
+        # Le 1er search_code est la recherche automatique, les suivants
+        # sont choisis par le LLM
         "tools_used": tools_used,
+        "auto_search": True,
         "out_of_scope": out_of_scope,
         # Diagnostic : tokens estimes / reels de chaque appel au LLM
         "token_usage": token_usage

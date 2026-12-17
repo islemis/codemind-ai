@@ -282,7 +282,9 @@ def inspect_github(url: str):
         raise _http_error(error) from error
     existing = [
         {"id": p["id"], "name": p["name"], "branch": p["branch"]}
-        for p in registry.list_projects() if p["github_url"] == info["url"]
+        # GitHub ignore la casse de owner/repo
+        for p in registry.list_projects()
+        if (p["github_url"] or "").lower() == info["url"].lower()
     ]
     return {**info, "already_imported": existing}
 
@@ -369,7 +371,8 @@ def chat_project(request: ChatRequest):
         history_service.add_message(conversation_id, "user", request.question)
         history_service.add_message(
             conversation_id, "assistant", result["answer"],
-            sources=result["sources"], tools_used=result["tools_used"]
+            sources=result["sources"], tools_used=result["tools_used"],
+            auto_search=result["auto_search"]
         )
 
         return {"conversation_id": conversation_id, "project_id": request.project_id, **result}

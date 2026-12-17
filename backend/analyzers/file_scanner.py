@@ -8,7 +8,11 @@ import pathspec
 IGNORED_DIRS = {
     ".git", ".venv", "venv", "node_modules", "__pycache__",
     "dist", "build", ".next", ".cache", "coverage", "target",
-    ".pytest_cache", ".mypy_cache", ".gradle", "vendor"
+    ".pytest_cache", ".mypy_cache", ".gradle", "vendor",
+    # Sorties generees : experiences ML (MLflow, W&B, Lightning),
+    # copies automatiques de Jupyter, cache Dart/Flutter
+    "mlruns", "mlartifacts", "wandb", "lightning_logs",
+    ".ipynb_checkpoints", ".dart_tool"
 }
 
 # Fichiers generes automatiquement (lock files)

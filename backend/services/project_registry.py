@@ -84,10 +84,32 @@ def init_registry():
                 created_at TEXT NOT NULL,
                 updated_at TEXT NOT NULL
             );
+        """)
+        _ensure_github_unique_index(conn)
+
+
+def _ensure_github_unique_index(conn):
+    """Un depot GitHub + une branche = un seul projet, sans tenir compte des
+    majuscules de l'URL : GitHub ignore la casse de owner/repo.
+    La branche, elle, reste sensible a la casse (comme dans Git)."""
+    try:
+        conn.execute("""
+            CREATE UNIQUE INDEX IF NOT EXISTS idx_projects_github_nocase
+                ON projects(owner_id, github_url COLLATE NOCASE, branch)
+                WHERE github_url IS NOT NULL
+        """)
+    except sqlite3.IntegrityError:
+        # Doublons deja presents (meme depot, casse differente) : ancien index garde
+        print("[registry] GitHub projects differing only by URL case exist; "
+              "keeping the case-sensitive unique index.")
+        conn.execute("""
             CREATE UNIQUE INDEX IF NOT EXISTS idx_projects_github
                 ON projects(owner_id, github_url, branch)
-                WHERE github_url IS NOT NULL;
+                WHERE github_url IS NOT NULL
         """)
+        return
+    # Remplace l'ancien index sensible a la casse
+    conn.execute("DROP INDEX IF EXISTS idx_projects_github")
 
 
 def new_project_id() -> str:
@@ -152,7 +174,9 @@ def find_by_path(local_path: str, owner_id: str = LOCAL_OWNER) -> dict | None:
 def find_github(github_url: str, branch: str, owner_id: str = LOCAL_OWNER) -> dict | None:
     with _connect() as conn:
         row = conn.execute(
-            "SELECT * FROM projects WHERE github_url = ? AND branch = ? AND owner_id = ?",
+            # URL sans tenir compte de la casse, branche exacte
+            "SELECT * FROM projects WHERE github_url = ? COLLATE NOCASE "
+            "AND branch = ? AND owner_id = ?",
             (github_url, branch, owner_id),
         ).fetchone()
     return dict(row) if row else None

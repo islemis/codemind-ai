@@ -1,4 +1,5 @@
 
+import hashlib
 import re
 import uuid
 from functools import lru_cache
@@ -14,6 +15,7 @@ from backend.services.embedding_service import prepare_document
 QDRANT_URL = "http://localhost:6333"
 COLLECTION_NAME = "codemind_code_jina"
 JINA_MODEL = "jinaai/jina-embeddings-v2-base-code"
+JINA_MAX_SEQ_LENGTH = 1024
 RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 CANDIDATE_K = 20
 RRF_K = 60
@@ -30,7 +32,7 @@ def get_jina_model():
         JINA_MODEL,
         trust_remote_code=True
     )
-    model.max_seq_length = 1024
+    model.max_seq_length = JINA_MAX_SEQ_LENGTH
     return model
 
 
@@ -79,8 +81,22 @@ def point_id(project: str, component: dict) -> str:
     return str(uuid.uuid5(uuid.NAMESPACE_URL, symbol))
 
 
-def _build_points(project: str, components: list[dict], extra_payload: dict | None = None):
-    """Embeddings Jina + points Qdrant (meme preparation qu'avant)."""
+# Empreinte du texte exact envoye a Jina (et de la config du modele) :
+# meme empreinte = meme vecteur, qui peut donc etre reutilise sans recalcul.
+# Si le modele ou sa configuration change, toutes les empreintes changent
+# et tout est recalcule automatiquement.
+EMBEDDING_SIGNATURE = f"{JINA_MODEL}|max_seq_length={JINA_MAX_SEQ_LENGTH}|normalized"
+
+
+def embedding_hash(component: dict) -> str:
+    document = prepare_document(component)
+    return hashlib.sha256(
+        f"{EMBEDDING_SIGNATURE}\n{document}".encode("utf-8")
+    ).hexdigest()
+
+
+def _embed(components: list[dict]) -> list[list[float]]:
+    """Embeddings Jina (meme preparation qu'avant)."""
     model = get_jina_model()
     _ensure_collection(model.get_embedding_dimension())
 
@@ -96,22 +112,30 @@ def _build_points(project: str, components: list[dict], extra_payload: dict | No
         normalize_embeddings=True,
         batch_size=8
     )
+    return [vector.tolist() for vector in vectors]
 
-    points = []
 
-    for component, vector in zip(components, vectors):
-        points.append(
-            models.PointStruct(
-                id=point_id(project, component),
-                vector=vector.tolist(),
-                payload={
-                    **component,
-                    "project_path": project,
-                    **(extra_payload or {}),
-                }
-            )
+def _make_points(project, components, vectors, hashes, extra_payload=None):
+    return [
+        models.PointStruct(
+            id=point_id(project, component),
+            vector=vector,
+            payload={
+                **component,
+                "project_path": project,
+                "embedding_hash": digest,
+                **(extra_payload or {}),
+            }
         )
-    return points
+        for component, vector, digest in zip(components, vectors, hashes)
+    ]
+
+
+def _build_points(project: str, components: list[dict], extra_payload: dict | None = None):
+    """Embeddings Jina + points Qdrant (tous les chunks sont recalcules)."""
+    vectors = _embed(components)
+    hashes = [embedding_hash(component) for component in components]
+    return _make_points(project, components, vectors, hashes, extra_payload)
 
 
 UPSERT_BATCH = 64
@@ -160,14 +184,45 @@ def _project_filter(project: str):
 # REINDEXATION SURE (par projet)
 # ======================================
 
-def replace_project_index(project_path: str, components: list[dict], on_stage=None):
-    """Remplacer l'index d'UN projet sans toucher aux autres.
+def _known_vectors(project: str) -> dict[str, list[float]]:
+    """Vecteurs deja dans Qdrant pour CE projet, par empreinte du texte embedde.
+    Un chunk indexe avant l'ajout des empreintes la retrouve depuis son
+    payload (qui contient tout le texte prepare pour Jina)."""
+    if not client.collection_exists(COLLECTION_NAME):
+        return {}
+    known, offset = {}, None
+    while True:
+        points, offset = client.scroll(
+            collection_name=COLLECTION_NAME,
+            scroll_filter=_project_filter(project),
+            limit=256,
+            offset=offset,
+            with_payload=True,
+            with_vectors=True,
+        )
+        for point in points:
+            payload = point.payload or {}
+            try:
+                digest = payload.get("embedding_hash") or embedding_hash(payload)
+            except (KeyError, TypeError):
+                continue   # payload incomplet : ce chunk sera simplement recalcule
+            if isinstance(point.vector, list):
+                known.setdefault(digest, point.vector)
+        if offset is None:
+            break
+    return known
 
-    1. Embeddings calcules d'abord : si ca echoue, l'ancien index reste intact.
-    2. Upsert avec une nouvelle "index_version" (memes IDs deterministes :
-       les chunks inchanges sont simplement mis a jour).
+
+def replace_project_index(project_path: str, components: list[dict], on_stage=None):
+    """Mettre a jour l'index d'UN projet sans toucher aux autres.
+
+    1. Comparaison avec l'index existant : un chunk dont le texte embedde
+       n'a pas change (meme s'il a bouge dans le fichier) garde son vecteur ;
+       seuls les chunks nouveaux ou modifies passent par Jina.
+       Si Jina echoue, l'ancien index reste intact.
+    2. Upsert avec une nouvelle "index_version" (memes IDs deterministes).
     3. Suppression des chunks de CE projet qui n'ont pas cette version
-       (fichiers supprimes, symboles renommes, lignes deplacees).
+       (fichiers supprimes, chunks modifies ou deplaces).
     4. Invalidation du graphe de dependances du projet.
     """
     if not components:
@@ -177,8 +232,21 @@ def replace_project_index(project_path: str, components: list[dict], on_stage=No
     project = str(Path(project_path).resolve())
     version = uuid.uuid4().hex
 
-    stage("embedding", len(components))
-    points = _build_points(project, components, {"index_version": version})
+    stage("comparing", len(components))
+    known = _known_vectors(project)
+    hashes = [embedding_hash(component) for component in components]
+    changed = [i for i, digest in enumerate(hashes) if digest not in known]
+
+    if changed:
+        stage("embedding", len(changed))
+        vectors = _embed([components[i] for i in changed])
+        for i, vector in zip(changed, vectors):
+            known[hashes[i]] = vector
+
+    points = _make_points(
+        project, components, [known[digest] for digest in hashes], hashes,
+        {"index_version": version},
+    )
 
     stage("saving", len(points))
     _upsert(points)
@@ -200,6 +268,8 @@ def replace_project_index(project_path: str, components: list[dict], on_stage=No
         "collection": COLLECTION_NAME,
         "index_version": version,
         "indexed_components": len(points),
+        "embedded": len(changed),
+        "reused": len(points) - len(changed),
         "stale_removed": stale,
     }
 

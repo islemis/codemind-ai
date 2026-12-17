@@ -13,7 +13,6 @@ Aucune dependance : seulement la bibliotheque standard de Python.
 """
 import argparse
 import os
-import sys
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -52,13 +51,6 @@ class FrontendHandler(SimpleHTTPRequestHandler):
 
 
 def main():
-    if "streamlit" in sys.modules:
-        # Lance par erreur avec "streamlit run" : ce n'est plus une app Streamlit
-        import streamlit as st
-        st.error("Ce frontend n'est plus une app Streamlit. Arrete Streamlit (Ctrl+C) "
-                 "puis lance : python frontend/app.py  ->  http://localhost:8501")
-        return
-
     parser = argparse.ArgumentParser(description="Frontend CodeMind AI")
     parser.add_argument("--port", type=int, default=int(os.getenv("CODEMIND_FRONTEND_PORT", 8501)))
     parser.add_argument("--api", default=os.getenv("CODEMIND_API_URL", "http://localhost:8000"))

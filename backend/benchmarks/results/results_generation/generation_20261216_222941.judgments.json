@@ -1,0 +1,331 @@
+{
+  "Q001": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "relevance": 5,
+    "unsupported_claims": [],
+    "missing_points": [],
+    "justification": "Full register flow correct and cited: AuthController L25-28, existsByEmail check AuthService L34-37 (UserRepository L15), User built L39-46, save L48, token L49-50, ResponseEntity.ok L27; @Table(name=\"users\") verified in User.java L11. The error status is left unspecified (no wrong guess).",
+    "judge": "claude (verified against source code)"
+  },
+  "Q003": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "relevance": 5,
+    "unsupported_claims": [],
+    "missing_points": [],
+    "justification": "Controller L30-33 -> AuthService.login wraps request.getEmail()/getPassword() in UsernamePasswordAuthenticationToken L53-56 -> AuthenticationManager bean from AppConfig L35-39, backed by the DaoAuthenticationProvider of L28-33. All verified; LoginRequest fields named (lines not cited).",
+    "judge": "claude (verified against source code)"
+  },
+  "Q004": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "relevance": 5,
+    "unsupported_claims": [],
+    "missing_points": [],
+    "justification": "All seven copied fields and the ROLE_USER default (AuthService L43) are correct. Trivial: the snippet labelled 'lines 39-46' also shows userRepository.save, which is L48.",
+    "judge": "claude (verified against source code)"
+  },
+  "Q009": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "relevance": 5,
+    "unsupported_claims": [],
+    "missing_points": [],
+    "justification": "message and token fields (AuthResponse L15-16) and their construction in AuthService.login L60 with the exact text; controller forwarding at L32. Correct and complete.",
+    "judge": "claude (verified against source code)"
+  },
+  "Q011": {
+    "correctness": 5,
+    "completeness": 4,
+    "faithfulness": 5,
+    "relevance": 5,
+    "unsupported_claims": [],
+    "missing_points": [
+      "Does not name AuthService.login (L59) as the caller of generateToken (only 'after a successful login')"
+    ],
+    "justification": "The four claims (sub = email, role, iat, exp) match JwtUtils.generateToken L28-35 exactly. AuthService was not retrieved, so the login call site is missing.",
+    "judge": "claude (verified against source code)"
+  },
+  "Q012": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "relevance": 5,
+    "unsupported_claims": [],
+    "missing_points": [],
+    "justification": "save L48, generateToken L49, AuthResponse L50; claims sub/role/iat/exp at JwtUtils L30-33 and signing key from jwt.secret via Keys.hmacShaKeyFor (L69-71) are all correct. 'configured in application.properties' explains the @Value placeholders (the file exists as src/main/resources/Application.properties).",
+    "judge": "claude (verified against source code)"
+  },
+  "Q013": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "relevance": 5,
+    "unsupported_claims": [],
+    "missing_points": [],
+    "justification": "AppConfig.authenticationProvider builds new DaoAuthenticationProvider(userDetailsService) + setPasswordEncoder (L28-33); UserDetailsServiceImpl.loadUserByUsername loads by email (L20-28); provider registered in SecurityConfig L43. Correct and complete.",
+    "judge": "claude (verified against source code)"
+  },
+  "Q020": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "relevance": 5,
+    "unsupported_claims": [],
+    "missing_points": [],
+    "justification": "Rules of SecurityConfig L36-39 correct (permitAll /api/auth/**, hasAnyRole USER/ADMIN /api/users/**, anyRequest authenticated); example /api/users paths all exist; PUT /api/users/update in UserController L40-45 verified.",
+    "judge": "claude (verified against source code)"
+  },
+  "Q023": {
+    "correctness": 5,
+    "completeness": 4,
+    "faithfulness": 5,
+    "relevance": 5,
+    "unsupported_claims": [],
+    "missing_points": [
+      "Does not point out that the entryPoint field is never wired into exceptionHandling in SecurityConfig"
+    ],
+    "justification": "AuthEntryPointJwt.commence builds the 401 JSON body (status, error, message, path; L31-43) and SecurityConfig declares the AuthenticationEntryPoint field and constructor parameter (L23, L25-29): correct. Cosmetic: the constructor snippet is reformatted and renumbered (assignments shown at 28-30, actually L26-28).",
+    "judge": "claude (verified against source code)"
+  },
+  "Q030": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "relevance": 5,
+    "unsupported_claims": [],
+    "missing_points": [],
+    "justification": "JwtAuthFilter (class L19, constructor L24-27) and SecurityConfig (field L21, addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class) L44) correctly identified and cited.",
+    "judge": "claude (verified against source code)"
+  },
+  "Q035": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "relevance": 5,
+    "unsupported_claims": [],
+    "missing_points": [],
+    "justification": "Role changed only in UserService.updateUser L75 (owner check L69-71); authorities(user.getRole()) in UserDetailsServiceImpl L27; hasAnyRole(USER, ADMIN) on /api/users/** with the ROLE_ prefix explained correctly. Matches the reference.",
+    "judge": "claude (verified against source code)"
+  },
+  "Q036": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "relevance": 5,
+    "unsupported_claims": [],
+    "missing_points": [],
+    "justification": "toDto (UserService L25-35) copies the seven fields; its use in getAll (L38-42), getById (L46-49) and updateUser (L80) is correct.",
+    "judge": "claude (verified against source code)"
+  },
+  "Q037": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "relevance": 5,
+    "unsupported_claims": [],
+    "missing_points": [],
+    "justification": "password (User L24-25) is absent from UserDto (fields L7-13); toDto (UserService L25-35) maps the seven exposed fields, and the offres collection is also correctly noted as omitted. Line numbers exact.",
+    "judge": "claude (verified against source code)"
+  },
+  "Q045": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "relevance": 5,
+    "unsupported_claims": [],
+    "missing_points": [],
+    "justification": "existsByName (CategoryRepository L7) and CategoryService.create throwing RuntimeException(\"Category already exists\") when it returns true (L17-18): exactly the reference.",
+    "judge": "claude (verified against source code)"
+  },
+  "Q052": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "relevance": 5,
+    "unsupported_claims": [],
+    "missing_points": [],
+    "justification": "Full chain verified: OffreController.create (L19-23, 201 CREATED) -> OffreService.create: user lookup L21-22, fields L24-31, optional categories via findAllById L33-36, save + toDto L38; toDto sub-ranges L84-98 correct. Only loose naming: images are ImageData entities, called 'Image entities'.",
+    "judge": "claude (verified against source code)"
+  },
+  "Q055": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 4,
+    "relevance": 5,
+    "unsupported_claims": [
+      "Example endpoints given as GET /offres/{id} and /offres/user/{userId}; OffreController is mapped to /api/offres"
+    ],
+    "missing_points": [],
+    "justification": "toDto (OffreService L82-100) and the eleven OffreDto fields with types (L9-19) are exact, including supplier fields, CategoryDto set and /api/images/{id} URLs. Only the example endpoint paths drop the /api prefix.",
+    "judge": "claude (verified against source code)"
+  },
+  "Q058": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "relevance": 5,
+    "unsupported_claims": [],
+    "missing_points": [],
+    "justification": "OffreController.getByUser (L35-38) -> OffreService.getByUser (L50-52) -> OffreRepository.findByUserId (L8): correct chain with correct lines.",
+    "judge": "claude (verified against source code)"
+  },
+  "Q059": {
+    "correctness": 1,
+    "completeness": 1,
+    "faithfulness": 5,
+    "relevance": 2,
+    "unsupported_claims": [],
+    "missing_points": [
+      "Whole chain missing: OffreController.getByCategory (L40-43) -> OffreService.getByCategory (L54-56) -> OffreRepository.findByCategoriesId (L9)"
+    ],
+    "justification": "Refusal ('evidence insufficient'). Round 1 spent on list_project_files, then vague searches ('category', 'filter category'); the OffreRepository chunk was cut to its imports by the search token budget and OffreController was never retrieved. Statements about what was seen are accurate, but the question is not answered.",
+    "judge": "claude (verified against source code)"
+  },
+  "Q066": {
+    "correctness": 2,
+    "completeness": 2,
+    "faithfulness": 5,
+    "relevance": 3,
+    "unsupported_claims": [],
+    "missing_points": [
+      "OffreService.search (L58-61) mapping matches with toDto",
+      "toDto enrichment with supplier username/phone and CategoryDto (L82-100)"
+    ],
+    "justification": "Partial: findByTitreContainingIgnoreCase (OffreRepository L10) and the OffreDto fields (L9-19) are correct, but OffreService was never retrieved (search query was just 'keyword'), so the transformation is declared not found. Accurate about its context.",
+    "judge": "claude (verified against source code)"
+  },
+  "Q067": {
+    "correctness": 1,
+    "completeness": 1,
+    "faithfulness": 4,
+    "relevance": 2,
+    "unsupported_claims": [
+      "States that the body of ImageService (upload method) was not retrieved; the retrieved search results did contain upload(), setImageData and ImageData's @ManyToOne, but the token budget shortened them before the final call"
+    ],
+    "missing_points": [
+      "ImageService.upload: loads the offer, sets name/type/bytes and the offer link, saves ImageData (L18-29)",
+      "ImageData @ManyToOne offre (L22-24) / Offre @OneToMany images (L39-40)"
+    ],
+    "justification": "Refusal although the right code was retrieved: three search_code rounds (two identical 'ImageController' searches) hit the round limit and the final prompt was trimmed from ~10.6k to 5.5k tokens, cutting the upload method.",
+    "judge": "claude (verified against source code)"
+  },
+  "Q072": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "relevance": 5,
+    "unsupported_claims": [],
+    "missing_points": [],
+    "justification": "Login flow verified: AuthController L30-33 -> AuthService.login authenticate with UsernamePasswordAuthenticationToken (L53-56), findByEmail or BadCredentialsException (L57-58), generateToken (L59), AuthResponse (L60) returned with 200 OK. Correct, cited per step.",
+    "judge": "claude (verified against source code)"
+  },
+  "Q081": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "relevance": 5,
+    "unsupported_claims": [],
+    "missing_points": [],
+    "justification": "UserController.getAllUsers (L22-25) -> UserService.getAll with findAll + stream map toDto (L38-43) -> toDto with the seven fields (L25-35). Exact lines.",
+    "judge": "claude (verified against source code)"
+  },
+  "Q085": {
+    "correctness": 5,
+    "completeness": 4,
+    "faithfulness": 5,
+    "relevance": 5,
+    "unsupported_claims": [],
+    "missing_points": [
+      "Does not show the User.password field or that UserService.toDto omits it"
+    ],
+    "justification": "Correct 'No': UserDto fields (L7-13) contain no password and the UserController methods return UserDto (L22-31, L40-45). Note: first attempt failed with a Groq 400 (model called 'functions/read_project_file'); this is the retry.",
+    "judge": "claude (verified against source code)"
+  },
+  "Q086": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "relevance": 5,
+    "unsupported_claims": [],
+    "missing_points": [],
+    "justification": "Offre @ManyToOne @JoinColumn(name=\"user_id\") (L27-29) and User @OneToMany(mappedBy=\"user\", cascade=ALL) (L33-34) with the user_id foreign key in offres: exact.",
+    "judge": "claude (verified against source code)"
+  },
+  "Q088": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "relevance": 5,
+    "unsupported_claims": [],
+    "missing_points": [],
+    "justification": "GET /api/categories -> CategoryController.getAll (L22-25) -> CategoryService.getAll (L24-26) -> toDTO with id and name (L32-34). Exact.",
+    "judge": "claude (verified against source code)"
+  },
+  "Q089": {
+    "correctness": 5,
+    "completeness": 4,
+    "faithfulness": 5,
+    "relevance": 5,
+    "unsupported_claims": [],
+    "missing_points": [
+      "Does not name the join table offre_category with offre_id / category_id columns (Offre L32-36)"
+    ],
+    "justification": "Correct 'yes' for both directions: Offre @ManyToMany Set<Category> (L31-37) and Category @ManyToMany(mappedBy=\"categories\") (L21-22).",
+    "judge": "claude (verified against source code)"
+  },
+  "Q090": {
+    "correctness": 5,
+    "completeness": 5,
+    "faithfulness": 5,
+    "relevance": 5,
+    "unsupported_claims": [],
+    "missing_points": [],
+    "justification": "OffreService.create: null/empty check (L33), findAllById(req.getCategoryIds()) wrapped in a HashSet (L34), setCategories (L35), save (L38). Correct; categoryIds is a Set, called a 'list' (trivial).",
+    "judge": "claude (verified against source code)"
+  },
+  "Q093": {
+    "correctness": 5,
+    "completeness": 4,
+    "faithfulness": 5,
+    "relevance": 5,
+    "unsupported_claims": [],
+    "missing_points": [
+      "How OffreService.toDto fills the DTO: supplier from the offer's user, CategoryDto via CategoryService.toDTO, imageUrls as /api/images/{id} (L82-100)"
+    ],
+    "justification": "GET /api/offres/{id} returns OffreDto (OffreController L30-33) and the eleven OffreDto fields (L9-19) are listed correctly; the toDto assembly from the reference is missing.",
+    "judge": "claude (verified against source code)"
+  },
+  "Q099": {
+    "correctness": 4,
+    "completeness": 3,
+    "faithfulness": 3,
+    "relevance": 5,
+    "unsupported_claims": [
+      "'the service maps the stored ImageData records to public URLs': OffreService was not retrieved (true in code, toDto L96-98, but unsupported)",
+      "'the client can request the images separately': no controller in the project serves /api/images"
+    ],
+    "missing_points": [
+      "URLs are built as \"/api/images/\" + img.getId() in OffreService.toDto (L96-98)"
+    ],
+    "justification": "The idea is right (OffreDto.imageUrls L19 holds strings, bytes stay in ImageData.imageData L18-20) but the mechanism is asserted without the service code and the URL format is missing.",
+    "judge": "claude (verified against source code)"
+  },
+  "Q100": {
+    "correctness": 4,
+    "completeness": 4,
+    "faithfulness": 5,
+    "relevance": 5,
+    "unsupported_claims": [],
+    "missing_points": [
+      "AlloServiceApplication with @SpringBootApplication and main() calling SpringApplication.run (L6-11)"
+    ],
+    "justification": "Technologies fully correct with pom.xml lines (Java 17, Spring Boot 4.0.6 parent, webmvc/security/data-jpa/validation starters, Lombok, mysql-connector-j runtime, jjwt 0.12.3). Launch explained via the Maven plugin and wrapper (correct, hedged) but the main entry point class was never retrieved.",
+    "judge": "claude (verified against source code)"
+  }
+}

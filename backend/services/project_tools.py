@@ -45,7 +45,7 @@ def build_project_tools(project_path: str, top_k: int = 7):
 
     @tool
     def list_project_files(name_filter: str = "") -> str:
-        """List available project files. Optionally filter by filename or extension."""
+        """List the project's file paths (names only, not contents). Optionally filter by part of the path or an extension, e.g. 'Controller' or '.java'."""
         matches = [
             name for name in sorted(files)
             if name_filter.lower() in name.lower()
@@ -58,7 +58,7 @@ def build_project_tools(project_path: str, top_k: int = 7):
 
     @tool
     def read_project_file(file_path: str, start_line: int = 1) -> str:
-        """Read an allowed project file by relative path. Use start_line to continue reading long files."""
+        """Read a project file by its relative path (as given by list_project_files or search_code), 200 lines at a time. If has_more is true, call again with start_line to continue."""
         path = files.get(file_path.replace("\\", "/"))
 
         if not path or not path.resolve().is_relative_to(root):
@@ -104,7 +104,7 @@ def build_project_tools(project_path: str, top_k: int = 7):
 
     @tool
     def search_code(query: str) -> str:
-        """Search indexed code, documentation and configuration in Qdrant."""
+        """Search the project's code, documentation and configuration by meaning, to find where or how something is implemented. Returns the most relevant chunks with file and line numbers."""
         try:
             results = search_components(
                 str(root), query, top_k=top_k
@@ -136,6 +136,10 @@ def build_project_tools(project_path: str, top_k: int = 7):
             if item.get("retrieval") == "dependency":
                 result["retrieval"] = "dependency"
                 result["dependency_of"] = item.get("dependency_of")
+            # Fichiers au contenu identique, indexes une seule fois
+            copies = [f for f in item.get("duplicate_files") or [] if f in files]
+            if copies:
+                result["identical_copies"] = copies
             safe_results.append(result)
 
         # Budget de tokens : tous les resultats restent (fichier + lignes),

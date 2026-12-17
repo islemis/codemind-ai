@@ -1,7 +1,6 @@
 /* CodeMind AI — interface web multi-projets (servie par frontend/app.py). */
 
 const API = new URLSearchParams(location.search).get("api") || window.CODEMIND_API_URL || "http://localhost:8000";
-const EVIDENCE_VISIBLE = 6;
 const POLL_MS = 2000;
 
 // Questions generiques : valables pour n'importe quel projet
@@ -66,12 +65,12 @@ function el(tag, cls, html) {
   return node;
 }
 
-function toast(text) {
+function toast(text, ms = 2200) {
   const t = $("toast");
   t.textContent = text;
   t.classList.add("show");
   clearTimeout(toast.timer);
-  toast.timer = setTimeout(() => t.classList.remove("show"), 2200);
+  toast.timer = setTimeout(() => t.classList.remove("show"), ms);
 }
 
 function renderMarkdown(text) {
@@ -105,6 +104,9 @@ function relativeGroup(iso) {
 const timeOf = (iso) => new Date(iso).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
 
 const ICONS = {
+  logo: '<svg viewBox="0 0 32 32"><path d="M12 10.5 6.5 16l5.5 5.5M20 10.5l5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="16" r="2.8" class="brand-dot"/></svg>',
+  copy: '<svg viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.5v-.2A1.3 1.3 0 0 0 9.2 2H3.8a1.3 1.3 0 0 0-1.3 1.3v5.4A1.3 1.3 0 0 0 3.8 10h.2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>',
+  chevron: '<svg viewBox="0 0 12 12"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   local: '<svg viewBox="0 0 16 16"><path d="M2 4.5A1.5 1.5 0 0 1 3.5 3h3l1.5 1.5h4.5A1.5 1.5 0 0 1 14 6v5.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 11.5z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>',
   github: '<svg viewBox="0 0 16 16"><path fill="currentColor" d="M8 .2a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.5 7.5 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.5 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 .2z"/></svg>',
   reindex: '<svg viewBox="0 0 20 20"><path d="M4 10a6 6 0 0 1 10.2-4.3M16 10a6 6 0 0 1-10.2 4.3M14.5 3v3h-3M5.5 17v-3h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -122,7 +124,7 @@ async function loadProjects() {
     setApi(true);
   } catch (error) {
     state.projects = [];
-    setApi(false, error.title === "Backend injoignable" ? "Backend hors ligne" : null);
+    setApi(false);
   }
   if (!currentProject() && state.projects.length) {
     selectProject((state.projects.find((p) => p.chat_ready) || state.projects[0]).id, { silent: true });
@@ -134,7 +136,7 @@ async function loadProjects() {
 
 function setApi(ok, label) {
   $("apiDot").className = "dot " + (ok ? "ok" : "err");
-  $("apiStatus").textContent = label || (ok ? "API connectée · Groq" : "API indisponible");
+  $("apiStatus").textContent = label || (ok ? "Connecté" : "Hors ligne");
 }
 
 function projectMeta(p) {
@@ -282,9 +284,20 @@ function schedulePolling() {
     await loadProjects();
     const after = currentProject();
     if (before && after && before.status !== after.status && after.status === "indexed") {
-      toast(`${after.name} est indexé (${after.chunk_count} chunks)`);
+      toast(indexedMessage(after), 6000);
     }
   }, POLL_MS);
+}
+
+// Fin d'indexation : ce qui a vraiment ete recalcule (reindexation incrementale)
+function indexedMessage(p) {
+  const r = p.last_index;
+  if (!r) return `${p.name} est indexé (${p.chunk_count} chunks)`;
+  const n = (count, word) => `${count} ${word}${count > 1 ? "s" : ""}`;
+  const parts = [`${n(r.embedded, "chunk")} ${r.embedded > 1 ? "recalculés" : "recalculé"}`, `${r.reused} ${r.reused > 1 ? "inchangés" : "inchangé"}`];
+  if (r.stale_removed) parts.push(`${r.stale_removed} ${r.stale_removed > 1 ? "supprimés" : "supprimé"}`);
+  if (r.duplicate_files) parts.push(`${n(r.duplicate_files, "fichier")} en double ${r.duplicate_files > 1 ? "ignorés" : "ignoré"}`);
+  return `${p.name} à jour en ${r.seconds} s : ${parts.join(", ")}`;
 }
 
 /* ---------------- Ajouter un projet ---------------- */
@@ -542,7 +555,7 @@ async function openConversation(id) {
       if (m.role === "user") pendingQuestion = m.content;
       else {
         const turn = addTurn(pendingQuestion || "", false);
-        fillTurn(turn, { answer: m.content, sources: m.sources, tools_used: m.tools_used, created_at: m.created_at });
+        fillTurn(turn, { answer: m.content, sources: m.sources, tools_used: m.tools_used, auto_search: m.auto_search, created_at: m.created_at });
         pendingQuestion = null;
       }
     }
@@ -587,40 +600,35 @@ function addTurn(question, animate = true) {
   updateEmpty();
   const turn = el("article", "turn");
   if (!animate) turn.style.animation = "none";
-  turn.appendChild(el("div", "turn-index", String(state.turns).padStart(2, "0")));
-  turn.appendChild(el("h2", "turn-q", escapeHtml(question)));
-  const body = el("div", "turn-body");
-  turn.appendChild(body);
+
+  // Ta question : bulle a droite
+  if (question) {
+    const user = el("div", "msg-user");
+    user.appendChild(el("div", "bubble", escapeHtml(question)));
+    turn.appendChild(user);
+  }
+
+  // Reponse de CodeMind : a gauche, avec son logo et son nom
+  const bot = el("div", "msg-bot");
+  bot.appendChild(el("div", "avatar", ICONS.logo));
+  const main = el("div", "bot-main");
+  const head = el("div", "bot-head");
+  head.appendChild(el("span", "bot-name", "CodeMind"));
+  main.append(head, el("div", "turn-body"));
+  bot.appendChild(main);
+  turn.appendChild(bot);
+
   $("thread").appendChild(turn);
   return turn;
 }
 
-const PHASES = [
-  ["Recherche sémantique", 0],
-  ["Rerank", 2500],
-  ["Dépendances", 4500],
-  ["Génération Groq", 7000],
-];
-
 function showPending(turn) {
   const body = turn.querySelector(".turn-body");
-  const pending = el("div", "pending");
-  const steps = el("div", "steps");
-  const nodes = PHASES.map(([label]) => { const s = el("span", "step", label); steps.appendChild(s); return s; });
-  const elapsed = el("span", "elapsed", "0 s");
-  pending.append(steps, el("div", "skeleton", "<i></i><i></i><i></i>"), elapsed);
-  body.appendChild(pending);
-
-  const start = performance.now();
-  const timer = setInterval(() => {
-    const ms = performance.now() - start;
-    elapsed.textContent = `${Math.floor(ms / 1000)} s`;
-    let current = 0;
-    PHASES.forEach(([, at], i) => { if (ms >= at) current = i; });
-    nodes.forEach((n, i) => n.className = "step" + (i < current ? " done" : i === current ? " on" : ""));
-  }, 250);
-
-  return () => { clearInterval(timer); pending.remove(); return performance.now() - start; };
+  const dots = el("div", "typing", "<i></i><i></i><i></i>");
+  dots.setAttribute("role", "status");
+  dots.setAttribute("aria-label", "CodeMind écrit une réponse");
+  body.appendChild(dots);
+  return () => dots.remove();
 }
 
 function groupSources(sources) {
@@ -642,84 +650,80 @@ function groupSources(sources) {
   }));
 }
 
-function renderEvidence(sources, answer) {
+function renderSources(sources, answer) {
   const files = groupSources(sources);
-  const aside = el("aside", "evidence");
-  const head = el("div", "evidence-head");
-  head.append(el("span", "eyebrow", "Preuves"), el("span", "evidence-count", `${files.length} fichier${files.length > 1 ? "s" : ""}`));
-  aside.appendChild(head);
-
-  if (!files.length) {
-    aside.appendChild(el("div", "evidence-empty", "Aucune source retournée."));
-    return aside;
-  }
-
-  // Les fichiers explicitement cites dans la reponse passent en premier
+  // Les fichiers cites dans la reponse passent en premier
   files.forEach((f) => {
     const stem = baseName(f.file).replace(/\.[^.]+$/, "");
     f.cited = new RegExp(`\\b${stem.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(answer);
   });
   files.sort((a, b) => b.cited - a.cited);
 
-  const list = el("ol", "evidence-list");
-  files.forEach((f, i) => {
-    const li = el("li", "ev");
-    if (i >= EVIDENCE_VISIBLE) li.hidden = true;
-    const dir = f.file.split(/[\\/]/).slice(0, -1).join("/");
-    const tag = f.kind === "dependency" ? '<span class="ev-tag dependency">dép.</span>'
-      : f.kind === "file" ? '<span class="ev-tag file">lu</span>' : "";
-    li.appendChild(el("div", "ev-file" + (f.cited ? " cited" : ""), escapeHtml(baseName(f.file)) + tag));
-    li.title = (f.cited ? "Cité dans la réponse. " : "Fourni au modèle. ")
-      + (f.kind === "dependency" ? `Ajouté par expansion de dépendances (utilisé par ${f.dependencyOf.join(", ") || "un résultat"}).`
-        : f.kind === "file" ? "Lu en entier par l'agent (read_project_file)." : "Trouvé par la recherche (Jina + rerank).");
-    li.appendChild(el("div", "ev-path", escapeHtml(dir.replace(/^src\/main\/java\//, "…/"))));
+  const details = el("details", "sources");
+  details.appendChild(el("summary", "",
+    `${ICONS.chevron}<span>Sources</span><span class="sources-count">· ${files.length} fichier${files.length > 1 ? "s" : ""}</span>`));
+  const list = el("ul", "source-list");
+  for (const f of files) {
+    const li = el("li", "src" + (f.cited ? " cited" : ""));
+    li.title = f.file;
+    li.appendChild(el("span", "src-file", escapeHtml(baseName(f.file))));
     if (f.ranges.length) {
-      const lines = el("div", "ev-lines");
-      f.ranges.forEach(([a, b]) => lines.appendChild(el("span", "ev-range", a === b ? `L${a}` : `L${a}–${b}`)));
-      li.appendChild(lines);
+      li.appendChild(el("span", "src-lines", f.ranges.map(([a, b]) => (a === b ? `L${a}` : `L${a}–${b}`)).join(", ")));
     }
+    if (f.kind === "dependency") {
+      const tag = el("span", "src-tag", "lié");
+      tag.title = `Ajouté car utilisé par ${f.dependencyOf.join(", ") || "un autre fichier"}`;
+      li.appendChild(tag);
+    }
+    const dir = f.file.split(/[\\/]/).slice(0, -1).join("/").replace(/^src\/main\/java\//, "…/");
+    if (dir) li.appendChild(el("span", "src-path", escapeHtml(dir)));
     list.appendChild(li);
-  });
-  aside.appendChild(list);
-
-  if (files.length > EVIDENCE_VISIBLE) {
-    const more = el("button", "evidence-more", `+ ${files.length - EVIDENCE_VISIBLE} autres`);
-    more.type = "button";
-    more.onclick = () => { list.querySelectorAll("[hidden]").forEach((n) => (n.hidden = false)); more.remove(); };
-    aside.appendChild(more);
   }
-  if (files.some((f) => f.kind !== "search")) {
-    aside.appendChild(el("div", "evidence-legend", "<span class=\"ev-tag dependency\">dép.</span> expansion de dépendances · <span class=\"ev-tag file\">lu</span> fichier lu par l'agent"));
-  }
-  return aside;
+  details.appendChild(list);
+  return details;
 }
 
-function fillTurn(turn, data, elapsedMs) {
+// Outils appeles par l'agent, dans l'ordre. Les anciennes reponses
+// (auto_search) commencent par un search_code lance par CodeMind lui-meme.
+const TOOL_INFO = {
+  search_code: "Recherche dans le code indexé",
+  list_project_files: "Liste des fichiers du projet",
+  read_project_file: "Lecture d'un fichier du projet",
+};
+
+function renderTools(tools, autoSearch) {
+  const row = el("div", "turn-tools");
+  row.appendChild(el("span", "turn-tools-label", "Outils"));
+  tools.forEach((name, i) => {
+    const auto = autoSearch && i === 0 && name === "search_code";
+    const chip = el("span", "tool-chip" + (auto ? " auto" : ""), escapeHtml(name) + (auto ? " · auto" : ""));
+    chip.title = auto ? "Recherche automatique lancée avant la réponse" : (TOOL_INFO[name] || name);
+    row.appendChild(chip);
+  });
+  return row;
+}
+
+function fillTurn(turn, data) {
   const body = turn.querySelector(".turn-body");
   body.innerHTML = "";
 
   const answer = el("div", "answer", renderMarkdown(data.answer));
   enhanceCode(answer);
   body.appendChild(answer);
-  // Question hors du projet : pas de preuves a afficher
-  if ((data.sources || []).length) body.appendChild(renderEvidence(data.sources, data.answer || ""));
-  else body.classList.add("no-evidence");
+  // Aucune source pour une question hors du projet
+  if ((data.sources || []).length) body.appendChild(renderSources(data.sources, data.answer || ""));
+  // auto_search absent = backend pas encore redemarre : ancien comportement
+  if ((data.tools_used || []).length) body.appendChild(renderTools(data.tools_used, data.auto_search !== false));
 
-  const foot = el("div", "turn-foot");
-  const tools = data.tools_used || [];
-  if (tools.length) {
-    tools.forEach((t, i) => foot.appendChild(el("span", "chip" + (i === 0 && t === "search_code" ? " auto" : ""), escapeHtml(t))));
+  const head = turn.querySelector(".bot-head");
+  if (head && !head.querySelector(".copy-btn")) {
+    const copy = el("button", "copy-btn", ICONS.copy);
+    copy.type = "button";
+    copy.title = "Copier la réponse";
+    copy.setAttribute("aria-label", "Copier la réponse");
+    copy.onclick = () => navigator.clipboard.writeText(data.answer).then(() => toast("Réponse copiée"));
+    head.appendChild(copy);
   }
-  const meta = [];
-  if (elapsedMs) meta.push(`${(elapsedMs / 1000).toFixed(1)} s`);
-  if (data.created_at) meta.push(timeOf(data.created_at));
-  if (meta.length) foot.appendChild(el("span", "foot-meta", meta.join(" · ")));
-  foot.appendChild(el("span", "foot-spacer"));
-  const copy = el("button", "ghost-btn", "Copier la réponse");
-  copy.type = "button";
-  copy.onclick = () => navigator.clipboard.writeText(data.answer).then(() => toast("Réponse copiée"));
-  foot.appendChild(copy);
-  turn.appendChild(foot);
 }
 
 function showError(turn, error, question) {
@@ -753,10 +757,10 @@ async function ask(question) {
     const payload = { project_id: projectId, question };
     if (state.conversationId) payload.conversation_id = state.conversationId;
     const data = await api("POST", "/chat", payload);
-    const elapsed = stop();
+    stop();
     const isNew = !state.conversationId;
     state.conversationId = data.conversation_id;
-    fillTurn(turn, data, elapsed);
+    fillTurn(turn, data);
     if (isNew) setTitle(question);
     loadHistory();
   } catch (error) {
@@ -842,7 +846,8 @@ function init() {
 
   syncComposer();
   updateEmpty();
-  loadProjects();
+  // Projet deja memorise (localStorage) : charger aussi son historique
+  loadProjects().then(() => { if (currentProject()) loadHistory(); });
 }
 
 document.addEventListener("DOMContentLoaded", init);

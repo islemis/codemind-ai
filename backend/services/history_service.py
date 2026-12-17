@@ -3,7 +3,8 @@ Historique des conversations (SQLite, sans dependance externe).
 
 Tables :
   conversations(id, project_path, title, created_at, updated_at)
-  messages(id, conversation_id, role, content, sources, tools_used, created_at)
+  messages(id, conversation_id, role, content, sources, tools_used, created_at,
+           auto_search)
 """
 import json
 import sqlite3
@@ -60,6 +61,11 @@ def init_db():
             CREATE INDEX IF NOT EXISTS idx_conversations_project
                 ON conversations(project_path, updated_at);
         """)
+        # auto_search : 1 si CodeMind a lance search_code lui-meme avant le LLM.
+        # Colonne ajoutee ensuite : NULL pour les messages plus anciens.
+        columns = {row["name"] for row in conn.execute("PRAGMA table_info(messages)")}
+        if "auto_search" not in columns:
+            conn.execute("ALTER TABLE messages ADD COLUMN auto_search INTEGER")
 
 
 def create_conversation(project_path: str, first_question: str) -> str:
@@ -97,16 +103,18 @@ def list_conversations(project_path: str | None = None) -> list[dict]:
 
 
 def add_message(conversation_id: str, role: str, content: str,
-                sources: list | None = None, tools_used: list | None = None):
+                sources: list | None = None, tools_used: list | None = None,
+                auto_search: bool | None = None):
     now = _now()
     with _connect() as conn:
         conn.execute(
-            "INSERT INTO messages (conversation_id, role, content, sources, tools_used, created_at) "
-            "VALUES (?, ?, ?, ?, ?, ?)",
+            "INSERT INTO messages (conversation_id, role, content, sources, tools_used, "
+            "created_at, auto_search) VALUES (?, ?, ?, ?, ?, ?, ?)",
             (conversation_id, role, content,
              json.dumps(sources) if sources is not None else None,
              json.dumps(tools_used) if tools_used is not None else None,
-             now),
+             now,
+             int(auto_search) if auto_search is not None else None),
         )
         conn.execute("UPDATE conversations SET updated_at = ? WHERE id = ?", (now, conversation_id))
 
@@ -130,6 +138,11 @@ def get_messages(conversation_id: str, limit: int | None = None) -> list[dict]:
         item = dict(row)
         item["sources"] = json.loads(item["sources"]) if item["sources"] else []
         item["tools_used"] = json.loads(item["tools_used"]) if item["tools_used"] else []
+        if item["auto_search"] is None:
+            # Message plus ancien que la colonne : a l'epoque, chaque reponse
+            # commencait par un search_code lance automatiquement par CodeMind
+            item["auto_search"] = item["role"] == "assistant" and item["tools_used"][:1] == ["search_code"]
+        item["auto_search"] = bool(item["auto_search"])
         messages.append(item)
     return messages
 

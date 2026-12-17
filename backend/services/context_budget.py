@@ -11,7 +11,9 @@ Ce module :
   - estime les tokens de chaque partie de la requete ;
   - reduit le contexte AVANT l'appel pour rester dans le budget :
       1. historique de conversation (messages les plus anciens d'abord),
-      2. resultats d'outils (partage equitable, code coupe sur fin de ligne),
+      2. resultats d'outils (code coupe sur fin de ligne) : les recherches
+         ajoutees par le LLM d'abord, puis la recherche automatique et les
+         fichiers lus (partage equitable),
   - produit un diagnostic lisible de l'utilisation des tokens.
 
 Le retriever n'est pas touche : seul le texte envoye au LLM est reduit.
@@ -69,6 +71,11 @@ HISTORY_KEEP_LAST = _env_int("HISTORY_KEEP_LAST", 2)
 MIN_TOOL_OUTPUT_TOKENS = 250
 
 TRUNCATION_NOTE = "... (truncated to fit the token budget; use read_project_file for more)"
+
+# Identifiant de la recherche automatique faite avec la question complete
+# (chat_service) : elle ne compte pas comme un tour d'outil, et son resultat
+# n'est coupe qu'apres les recherches ajoutees par le LLM
+INITIAL_RETRIEVAL_ID = "initial_retrieval"
 
 
 def prompt_token_budget() -> int:
@@ -141,10 +148,33 @@ def fair_share(sizes: list[int], total: int, floor: int = 0) -> list[int]:
     return caps
 
 
-def fit_search_results(results: list[dict], max_tokens: int) -> list[dict]:
+def priority_share(sizes: list[int], cut_first: list[bool],
+                   total: int, floor: int = 0) -> list[int]:
+    """Comme fair_share, mais les textes marques cut_first sont coupes en premier :
+    les autres se partagent d'abord le budget, en laissant leur minimum aux
+    textes cut_first, qui se partagent ensuite ce qui reste."""
+    keep = [i for i, first in enumerate(cut_first) if not first]
+    cut = [i for i, first in enumerate(cut_first) if first]
+    caps = [0] * len(sizes)
+    reserved = sum(min(sizes[i], floor) for i in cut)
+    for i, cap in zip(keep, fair_share([sizes[i] for i in keep], total - reserved, floor)):
+        caps[i] = cap
+    left = total - sum(caps[i] for i in keep)
+    for i, cap in zip(cut, fair_share([sizes[i] for i in cut], left, floor)):
+        caps[i] = cap
+    return caps
+
+
+def fit_search_results(results: list[dict], max_tokens: int,
+                       rank_first: bool = False) -> list[dict]:
     """Limiter le code des resultats de search_code a max_tokens au total.
     Tous les resultats restent (fichier + lignes) ; seul le code est raccourci,
-    en donnant la priorite aux premiers resultats (meilleur rang)."""
+    en donnant la priorite aux premiers resultats (meilleur rang).
+
+    rank_first=True (reduction d'un resultat deja recu, pour tenir dans une
+    requete) : les meilleurs rangs gardent leur code entier, les derniers
+    perdent le leur en premier. Avec le partage normal et peu de place,
+    chaque resultat ne garderait que ses imports."""
     meta_chars = len(json.dumps(
         [{k: v for k, v in r.items() if k != "code"} for r in results],
         separators=(",", ":")
@@ -153,7 +183,12 @@ def fit_search_results(results: list[dict], max_tokens: int) -> list[dict]:
 
     sizes = [min(len(r.get("code") or ""), SEARCH_CODE_MAX_CHARS_PER_CHUNK) for r in results]
     caps = list(sizes)
-    if sum(sizes) > code_budget:
+    if sum(sizes) > code_budget and rank_first:
+        remaining = code_budget
+        for i, size in enumerate(sizes):
+            caps[i] = min(size, remaining)
+            remaining -= caps[i]
+    elif sum(sizes) > code_budget:
         # 1. Un minimum pour chaque resultat (le debut du code : signature)
         caps = [min(size, SEARCH_CODE_MIN_CHARS_PER_CHUNK) for size in sizes]
         if sum(caps) > code_budget:
@@ -195,7 +230,9 @@ def shrink_tool_output(content: str, max_tokens: int) -> str:
         data = None
 
     if isinstance(data, dict) and isinstance(data.get("results"), list):
-        data["results"] = fit_search_results(data["results"], max_tokens)
+        # Code entier pour les meilleurs rangs : quelques chunks complets
+        # valent mieux que les imports de tous les chunks
+        data["results"] = fit_search_results(data["results"], max_tokens, rank_first=True)
         shrunk = json.dumps(data, separators=(",", ":"))
         if estimate_tokens(shrunk) <= max_tokens:
             return shrunk
@@ -274,6 +311,19 @@ def _classify(messages: list[BaseMessage], history_count: int) -> list[str]:
     return kinds
 
 
+def _is_extra_search(message: BaseMessage) -> bool:
+    """Recherche search_code demandee par le LLM avec sa propre requete
+    (souvent un seul mot) : coupee avant la recherche automatique, faite
+    avec la question complete, et avant les fichiers lus."""
+    if isinstance(message, ToolMessage):
+        return message.name == "search_code" and message.tool_call_id != INITIAL_RETRIEVAL_ID
+    # Resultat aplati pour la reponse finale (id = identifiant de l'appel)
+    return (
+        _content_text(message).startswith("[Result of tool search_code]")
+        and message.id != INITIAL_RETRIEVAL_ID
+    )
+
+
 def fit_messages(
     messages: list[BaseMessage],
     history_count: int,
@@ -308,13 +358,18 @@ def fit_messages(
         del messages[i], kinds[i]
         report.history_dropped += 1
 
-    # 2. Resultats d'outils : partage equitable de la place restante
+    # 2. Resultats d'outils : les recherches ajoutees par le LLM sont coupees
+    # en premier ; la recherche automatique (question complete) et les fichiers
+    # lus se partagent d'abord la place restante.
+    # (Evaluation du 17/12, Q067 : avec un partage egal entre 4 resultats, le
+    # code de la recherche automatique etait coupe et la reponse le disait absent.)
     if total() > budget:
         tool_indexes = [i for i, k in enumerate(kinds) if k == "tool_outputs"]
         fixed = total() - sum(message_tokens(messages[i]) for i in tool_indexes)
         available = budget - fixed - MESSAGE_OVERHEAD_TOKENS * len(tool_indexes)
         sizes = [estimate_tokens(_content_text(messages[i])) for i in tool_indexes]
-        caps = fair_share(sizes, available, floor=MIN_TOOL_OUTPUT_TOKENS)
+        cut_first = [_is_extra_search(messages[i]) for i in tool_indexes]
+        caps = priority_share(sizes, cut_first, available, floor=MIN_TOOL_OUTPUT_TOKENS)
         for i, size, cap in zip(tool_indexes, sizes, caps):
             if size > cap:
                 old = messages[i]
@@ -324,7 +379,7 @@ def fit_messages(
                         content=text, name=old.name, tool_call_id=old.tool_call_id
                     )
                 else:
-                    messages[i] = HumanMessage(content=text)
+                    messages[i] = HumanMessage(content=text, id=old.id)
                 report.tool_outputs_shrunk += 1
 
     # 3. Dernier recours : retirer aussi le dernier echange

@@ -41,7 +41,10 @@ from pathlib import Path
 
 
 from backend.local_project_service import load_local_project
-from backend.services.chat_service import LLM_MODEL, LLM_PROVIDER, chat_with_code
+from backend.services.chat_service import AGENT_VERSION, LLM_MODEL, LLM_PROVIDER, chat_with_code
+
+# Lignes produites avant l'ajout de agent_version (fichiers du 16/12)
+LEGACY_AGENT_VERSION = "2026-12-16: initial prompt, automatic search_code"
 
 FOLDER = Path(__file__).resolve().parent
 RESULTS_FOLDER = FOLDER / "results_generation"
@@ -180,6 +183,7 @@ def main():
         if q["query_id"] in done or args.summarize_only:
             continue
         row = {"query_id": q["query_id"], "generator": f"{LLM_PROVIDER}:{LLM_MODEL}",
+               "agent_version": AGENT_VERSION,
                "category": q["category"], "difficulty": q["difficulty"],
                "question": q["question"], "reference": q["answer"]}
         t0 = time.perf_counter()
@@ -232,6 +236,12 @@ def main():
             row["judge"] = judgments[q["query_id"]]
         rows.append(row)
     summary = summarize(rows)
+    # Fichier complete avec plusieurs versions de l'agent : resume par version
+    by_version = defaultdict(list)
+    for row in rows:
+        by_version[row.get("agent_version", LEGACY_AGENT_VERSION)].append(row)
+    if len(by_version) > 1:
+        summary["by_agent_version"] = {v: summarize(rs) for v, rs in sorted(by_version.items())}
     summary_file = out_file.with_suffix(".summary.json")
     summary_file.write_text(json.dumps({
         "date": datetime.now().isoformat(timespec="seconds"),

@@ -6,6 +6,7 @@ Le pipeline existant est reutilise tel quel :
   scan_project_files -> analyze_project (LangChain) -> Jina -> Qdrant
   (collection partagee codemind_code_jina, isolee par "project_path").
 """
+import hashlib
 import queue
 import threading
 import time
@@ -68,6 +69,9 @@ def public_view(project: dict) -> dict:
     view = dict(project)
     view["chat_ready"] = project["chunk_count"] > 0
     view["progress"] = _progress.get(project["id"])
+    # Resultat de la derniere indexation (memoire seulement) : chunks
+    # recalcules / reutilises, affiche par l'interface a la fin
+    view["last_index"] = _last_index.get(project["id"])
     if project["source_type"] == "github":
         view["local_path"] = None
     return view
@@ -164,12 +168,14 @@ def import_existing_indexes() -> list[dict]:
 
 _jobs: "queue.Queue[tuple[str, bool]]" = queue.Queue()
 _progress: dict[str, dict] = {}
+_last_index: dict[str, dict] = {}
 _jobs_lock = threading.Lock()
 
 STAGE_LABELS = {
     "queued": "Waiting for another indexing job",
     "updating": "Fetching the latest commit from GitHub",
     "scanning": "Scanning and chunking files",
+    "comparing": "Comparing with the existing index",
     "embedding": "Computing Jina embeddings",
     "saving": "Saving chunks to Qdrant",
     "cleaning": "Removing stale chunks",
@@ -213,12 +219,37 @@ def _worker():
             _jobs.task_done()
 
 
+def _skip_identical_files(root: Path, components: list[dict]) -> tuple[list[dict], int]:
+    """Un fichier au contenu identique a un autre n'est indexe qu'une fois.
+    Le fichier garde (premier par ordre alphabetique) liste ses copies dans
+    "duplicate_files" : le LLM sait ainsi qu'elles existent."""
+    groups: dict[str, list[str]] = {}
+    for file in sorted({component["file"] for component in components}):
+        try:
+            digest = hashlib.sha256((root / file).read_bytes()).hexdigest()
+        except OSError:
+            digest = f"unreadable:{file}"   # garde tel quel
+        groups.setdefault(digest, []).append(file)
+
+    copies = {files[0]: files[1:] for files in groups.values()}
+    kept = []
+    for component in components:
+        if component["file"] not in copies:
+            continue   # copie d'un fichier deja indexe
+        if copies[component["file"]]:
+            component = {**component, "duplicate_files": copies[component["file"]]}
+        kept.append(component)
+    return kept, sum(len(files) - 1 for files in groups.values())
+
+
 def run_index(project_id: str, update_source: bool = True) -> dict:
-    """Indexer ou reindexer un projet (sans toucher aux autres projets)."""
+    """Indexer ou reindexer un projet (sans toucher aux autres projets).
+    Seuls les chunks nouveaux ou modifies sont recalcules par Jina."""
     project = registry.get_project(project_id)
     if project is None:
         raise KeyError(project_id)
 
+    _last_index.pop(project_id, None)
     started = time.perf_counter()
     stage = {"name": "scanning"}
 
@@ -243,18 +274,30 @@ def run_index(project_id: str, update_source: bool = True) -> dict:
         files = len({c["file"] for c in components})
         if files > MAX_INDEX_FILES:
             raise ValueError(f"Too many files ({files} > {MAX_INDEX_FILES}).")
+        components, duplicates = _skip_identical_files(root, components)
 
         result = replace_project_index(str(root), components, on_stage)
 
         stats = project_index_stats(str(root))   # verification dans Qdrant
+        seconds = time.perf_counter() - started
+        _last_index[project_id] = {
+            "embedded": result["embedded"],
+            "reused": result["reused"],
+            "stale_removed": result["stale_removed"],
+            "duplicate_files": duplicates,
+            "seconds": round(seconds),
+        }
+        message = (
+            f"Indexed {stats['chunks']} chunks from {stats['files']} files in {seconds:.0f}s: "
+            f"{result['embedded']} new or modified, {result['reused']} unchanged; "
+            f"{result['stale_removed']} stale chunks removed"
+        )
+        if duplicates:
+            message += f"; {duplicates} duplicate files skipped (same content as another file)"
         return registry.update_project(
             project_id,
             status="indexed",
-            status_message=(
-                f"Indexed {stats['chunks']} chunks from {stats['files']} files "
-                f"in {time.perf_counter() - started:.0f}s; "
-                f"{result['stale_removed']} stale chunks removed."
-            ),
+            status_message=message + ".",
             file_count=stats["files"],
             chunk_count=stats["chunks"],
             index_version=result["index_version"],
